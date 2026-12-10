@@ -16,7 +16,7 @@ mouse_pearson_cor_df %>% head()
 
     ##                   name cor_value data_name
     ## 1         FLAIR-v3.0.0 0.9988180      e000
-    ## 2         LRAA-v0.51.0 0.9955413      e000
+    ## 2         LRAA-v0.53.0 0.9955413      e000
     ## 3 Oarfish_align-v0.9.4 0.9933449      e000
     ## 4 Oarfish_reads-v0.9.4 0.9920026      e000
     ## 5        Bambu-v3.12.1 0.9903698      e000
@@ -52,7 +52,7 @@ mouse_spearman_cor_df %>% head()
 
     ##                   name cor_value data_name
     ## 1         FLAIR-v3.0.0 0.9971622      e000
-    ## 2         LRAA-v0.51.0 0.9928843      e000
+    ## 2         LRAA-v0.53.0 0.9928843      e000
     ## 3 Oarfish_align-v0.9.4 0.9893334      e000
     ## 4        Bambu-v3.12.1 0.9891421      e000
     ## 5     IsoQuant-v3.13.0 0.9873505      e000
@@ -90,7 +90,7 @@ mouse_median_rel_diff %>% head()
     ##                   name     rel_diff data_name
     ## 1         FLAIR-v3.0.0 3.282881e-05      e000
     ## 2        Bambu-v3.12.1 2.664383e-03      e000
-    ## 3         LRAA-v0.51.0 3.814030e-03      e000
+    ## 3         LRAA-v0.53.0 3.814030e-03      e000
     ## 4 Oarfish_reads-v0.9.4 4.094611e-03      e000
     ## 5 Oarfish_align-v0.9.4 5.385316e-03      e000
     ## 6      ESPRESSO-v1.6.0 1.535951e-02      e000
@@ -135,7 +135,7 @@ mouse_mean_rel_diff %>% head()
 
     ##                   name   rel_diff data_name
     ## 1         FLAIR-v3.0.0 0.01378006      e000
-    ## 2         LRAA-v0.51.0 0.04496585      e000
+    ## 2         LRAA-v0.53.0 0.04496585      e000
     ## 3 Oarfish_align-v0.9.4 0.05123714      e000
     ## 4 Oarfish_reads-v0.9.4 0.05749356      e000
     ## 5        Bambu-v3.12.1 0.05924361      e000
@@ -202,7 +202,7 @@ latest_programs
 
     ##  [1] "Bambu-v3.12.1"        "ESPRESSO-v1.6.0"      "FLAIR-v3.0.0"        
     ##  [4] "FLAMES-v0.1"          "IsoQuant-v3.13.0"     "IsoSeq-v4.0.0"       
-    ##  [7] "Isosceles-v0.2.0"     "LRAA-v0.51.0"         "Mandalorion-v4.5.0"  
+    ##  [7] "Isosceles-v0.2.0"     "LRAA-v0.53.0"         "Mandalorion-v4.5.0"  
     ## [10] "Oarfish_align-v0.9.4" "Oarfish_reads-v0.9.4" "StringTie-v3.0.3"    
     ## [13] "TALON-v6.0"
 
@@ -523,7 +523,7 @@ mouse_oarfish_metrics_df %>% head()
 
     ##                   name       color  spearman pearson_log1p ccc_log1p   kendall
     ## 1         FLAIR-v3.0.0        pink 0.9971622     0.9988180 0.9988171 0.9954567
-    ## 2         LRAA-v0.51.0        teal 0.9928843     0.9955413 0.9955410 0.9870459
+    ## 2         LRAA-v0.53.0        teal 0.9928843     0.9955413 0.9955410 0.9870459
     ## 3 Oarfish_align-v0.9.4       khaki 0.9893334     0.9933449 0.9933165 0.9808146
     ## 4 Oarfish_reads-v0.9.4   peachpuff 0.9870225     0.9920026 0.9919562 0.9777275
     ## 5        Bambu-v3.12.1 forestgreen 0.9891421     0.9903698 0.9903675 0.9801519

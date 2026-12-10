@@ -3,7 +3,7 @@
 N-terminal truncation, S not at a canonical TSS, >= 5 reads over L's dropped junction), L matches a GENCODE
 coding chain, >= 20 reads at the site in the dataset drawn, one per gene. Ranked by evidence points, then
 single-cell datasets first, then cap fraction. Drawn from the dataset with most reads at the site. Also draws the FTD
-example chosen by select_ftd_example.py (example "ftd"). CDS: L's (GENCODE or pyTD) and S's (L's from S's ATG).
+example chosen by select_ftd_example.py (example "ftd") and the pinned figure example (example "pin": PIN below). CDS: L's (GENCODE or pyTD) and S's (L's from S's ATG).
 usage: make_examples.py FULL_TSV"""
 import sys, gzip, pickle
 import numpy as np, pandas as pd
@@ -24,6 +24,13 @@ best = best.drop(columns=["n_points", "sc"]).merge(rank, on="gene")
 best = best[best.n_site >= 20].sort_values(["n_points", "sc", "cap_frac"], ascending=False)
 ex = best.head(10).reset_index(drop=True); ex["example"] = [f"ex{i+1:02d}" for i in range(len(ex))]
 best.iloc[10:40].to_csv(f"{O}/next_candidates.tsv", sep="\t", index=False)
+# the pinned Supp Fig example (user, 2026-12-07): same rule as above, but a fixed gene and dataset. UHRR because both L and S
+# are well represented there (K562 has more reads at the site but few from L's TSS)
+PIN = ("CFD", "UHRR")
+pn = q[(q.gene == PIN[0]) & (q.dataset == PIN[1]) & (q.n_site >= 20)].sort_values("n_site", ascending=False).head(1).copy()
+if not len(pn): sys.exit(f"pinned example {PIN} no longer passes the example rule: choose another with the user")
+pn["example"] = "pin"
+ex = pd.concat([ex, pn], ignore_index=True)
 # the FTD example (select_ftd_example.py's rank 1, drawn as example "ftd"), any CDS route
 fc = pd.read_csv(f"{E}/ftd_example_candidates.tsv", sep="\t", comment="#")
 fc = fc[fc.passes].head(1)

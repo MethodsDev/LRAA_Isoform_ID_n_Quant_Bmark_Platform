@@ -17,14 +17,14 @@ df %>% head()
 ```
 
     ## # A tibble: 6 × 5
-    ##   cell_line replicate Tool          Metric    Value
-    ##   <chr>     <chr>     <chr>         <chr>     <dbl>
-    ## 1 SGNex     A549      LRAA-v0.51.0  novelTPR 0.244 
-    ## 2 SGNex     A549      LRAA-v0.51.0  novelFDR 0.458 
-    ## 3 SGNex     A549      LRAA-v0.51.0  F1       0.336 
-    ## 4 SGNex     A549      Bambu-v3.12.1 novelTPR 0.0681
-    ## 5 SGNex     A549      Bambu-v3.12.1 novelFDR 0.250 
-    ## 6 SGNex     A549      Bambu-v3.12.1 F1       0.125
+    ##   cell_line replicate Tool          Metric   Value
+    ##   <chr>     <chr>     <chr>         <chr>    <dbl>
+    ## 1 SGNex     A549      LRAA-v0.53.0  novelTPR 0.347
+    ## 2 SGNex     A549      LRAA-v0.53.0  novelFDR 0.489
+    ## 3 SGNex     A549      LRAA-v0.53.0  F1       0.413
+    ## 4 SGNex     A549      Bambu-v3.12.1 novelTPR 0.192
+    ## 5 SGNex     A549      Bambu-v3.12.1 novelFDR 0.509
+    ## 6 SGNex     A549      Bambu-v3.12.1 F1       0.276
 
 ``` r
 df = df %>% spread(key=Metric, value=`Value`) 
@@ -36,14 +36,14 @@ df %>% head()
 ```
 
     ## # A tibble: 6 × 6
-    ##   cell_line replicate Tool                 F1 Recall Precision
-    ##   <chr>     <chr>     <chr>             <dbl>  <dbl>     <dbl>
-    ## 1 SGNex     A549      Bambu-v3.12.1    0.125  0.0681     0.750
-    ## 2 SGNex     A549      ESPRESSO-v1.6.0  0.145  0.0829     0.585
-    ## 3 SGNex     A549      FLAIR-v3.0.0     0.0576 0.0347     0.169
-    ## 4 SGNex     A549      FLAMES-v0.1      0.165  0.0943     0.659
-    ## 5 SGNex     A549      IsoQuant-v3.13.0 0.247  0.143      0.899
-    ## 6 SGNex     A549      Isosceles        0.0859 0.0459     0.660
+    ##   cell_line replicate Tool                F1 Recall Precision
+    ##   <chr>     <chr>     <chr>            <dbl>  <dbl>     <dbl>
+    ## 1 SGNex     A549      Bambu-v3.12.1    0.276 0.192      0.491
+    ## 2 SGNex     A549      ESPRESSO-v1.6.0  0.197 0.114      0.712
+    ## 3 SGNex     A549      FLAIR-v3.0.0     0.313 0.216      0.567
+    ## 4 SGNex     A549      FLAMES-v0.1      0.224 0.132      0.739
+    ## 5 SGNex     A549      IsoQuant-v3.13.0 0.333 0.203      0.935
+    ## 6 SGNex     A549      Isosceles        0.110 0.0632     0.422
 
 ``` r
 df = df %>% dplyr::select(Tool, F1, Recall, Precision, cell_line, replicate) %>%
@@ -53,14 +53,14 @@ df %>% head()
 ```
 
     ## # A tibble: 6 × 5
-    ##   Tool             cell_line replicate Metric    Val
-    ##   <chr>            <chr>     <chr>     <chr>   <dbl>
-    ## 1 Bambu-v3.12.1    SGNex     A549      F1     0.125 
-    ## 2 ESPRESSO-v1.6.0  SGNex     A549      F1     0.145 
-    ## 3 FLAIR-v3.0.0     SGNex     A549      F1     0.0576
-    ## 4 FLAMES-v0.1      SGNex     A549      F1     0.165 
-    ## 5 IsoQuant-v3.13.0 SGNex     A549      F1     0.247 
-    ## 6 Isosceles        SGNex     A549      F1     0.0859
+    ##   Tool             cell_line replicate Metric   Val
+    ##   <chr>            <chr>     <chr>     <chr>  <dbl>
+    ## 1 Bambu-v3.12.1    SGNex     A549      F1     0.276
+    ## 2 ESPRESSO-v1.6.0  SGNex     A549      F1     0.197
+    ## 3 FLAIR-v3.0.0     SGNex     A549      F1     0.313
+    ## 4 FLAMES-v0.1      SGNex     A549      F1     0.224
+    ## 5 IsoQuant-v3.13.0 SGNex     A549      F1     0.333
+    ## 6 Isosceles        SGNex     A549      F1     0.110
 
 ``` r
 prog_ranking = df %>% filter(Metric == "F1") %>% group_by(Tool) %>%
@@ -113,7 +113,7 @@ latest_tools
 ```
 
     ## [1] "Bambu-v3.12.1"    "ESPRESSO-v1.6.0"  "FLAIR-v3.0.0"     "FLAMES-v0.1"     
-    ## [5] "IsoQuant-v3.13.0" "LRAA-v0.51.0"     "StringTie-v3.0.3" "TALON-v6.0"      
+    ## [5] "IsoQuant-v3.13.0" "LRAA-v0.53.0"     "StringTie-v3.0.3" "TALON-v6.0"      
     ## [9] "Isosceles"
 
 ``` r

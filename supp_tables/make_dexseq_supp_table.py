@@ -7,7 +7,8 @@ Reads each study's event tables (the study submodules, with their Zenodo bundles
   __Splice_Pattern_Usage_Analysis/<prefix>.dexseq.{SplicePattern,IsoformTermini}.events.tsv
   __Site_Usage_Analysis/<prefix>.dexseq.{TSS,PolyA}.events.tsv
 the per-gene tables (<...>.genes.tsv) for the summary sheet, and for the site events the splicing
-class of each site pair (<prefix>.dexseq.site_pairs.splicing.tsv, classify_site_pairs_by_splicing.py)
+class of each site pair (<prefix>.dexseq.site_pairs.splicing.final.tsv: classify_site_pairs_by_splicing.py, with pairs
+the reads could not class classed from their isoforms by __Site_Usage_Analysis/scripts/site_pairs_isoform_fallback.py in each study)
 and the LRAA isoforms carrying each site (<prefix>.sites.tsv).
 
 The paper finds alternative termini with the site test and relates each switch to its isoforms;
@@ -74,7 +75,9 @@ COLUMNS = {
     "gene_key": "gene (symbol|chrom|strand)",
     "splicing_class": "site events, from the reads at the two sites: alt_terminal_usage (tandem: same terminal exon and "
                       "splicing), alt_splicing:terminal_exon (alternative first / last exon, intronic PolyA, retained "
-                      "intron), alt_splicing:internal (an internal intron differs), unspliced_site, unresolved",
+                      "intron), alt_splicing:internal (an internal intron differs); when the reads cannot decide (too few "
+                      "reach across the two sites, or the inner site's reads are unspliced), from the intron chains of the "
+                      "gene's most expressed isoform at each site; unspliced_site / unresolved only where no isoform pair exists",
     "gene_symbol": "gene symbol",
     "cluster_A": "first cluster of the pair",
     "cluster_B": "second cluster; the gained feature's usage is higher in B than in A",
@@ -228,7 +231,7 @@ def annotate_sites(ev, root, prefix, lvl, sym):
     """Site events: the splicing class of the site pair and the gene's own LRAA isoforms carrying each
     site (a site can also be carried by another gene's models in the same LRAA component)."""
     base = os.path.join(ROOT, root, "__Site_Usage_Analysis", prefix)
-    spl = pd.read_csv(f"{base}.dexseq.site_pairs.splicing.tsv", sep="\t")
+    spl = pd.read_csv(f"{base}.dexseq.site_pairs.splicing.final.tsv", sep="\t")
     spl = spl[spl.kind == lvl]
     cls = {(g, frozenset((a, b))): c for g, a, b, c in spl[["gene_key", "gained_site", "lost_site", "splicing_class"]].itertuples(index=False)}
     ev.insert(ev.columns.get_loc("lost_site") + 1, "splicing_class",

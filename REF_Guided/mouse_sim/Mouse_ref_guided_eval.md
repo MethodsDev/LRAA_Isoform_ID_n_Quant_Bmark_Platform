@@ -55,12 +55,12 @@ df %>% head()
 ```
 
     ##   data_name       Program   Metric      Value
-    ## 1      e000  LRAA-v0.51.0 knownTPR 0.97664881
-    ## 2      e000  LRAA-v0.51.0 novelTPR 0.79049784
-    ## 3      e000  LRAA-v0.51.0 novelFDR 0.02268064
-    ## 4      e000  LRAA-v0.51.0       F1 0.87403702
-    ## 5      e000 Bambu-v3.12.1 knownTPR 0.99573150
-    ## 6      e000 Bambu-v3.12.1 novelTPR 0.38840646
+    ## 1      e000  LRAA-v0.53.0 knownTPR 0.98393036
+    ## 2      e000  LRAA-v0.53.0 novelTPR 0.81723119
+    ## 3      e000  LRAA-v0.53.0 novelFDR 0.02264633
+    ## 4      e000  LRAA-v0.53.0       F1 0.89014894
+    ## 5      e000 Bambu-v3.12.1 knownTPR 0.99556411
+    ## 6      e000 Bambu-v3.12.1 novelTPR 0.42727893
 
 ``` r
 df = df %>% filter(Metric != "knownTPR")
@@ -341,7 +341,7 @@ latest_programs
 
     ##  [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "FLAIR-v3.0.0"      
     ##  [4] "FLAMES-v0.1"        "IsoQuant-v3.13.0"   "IsoSeq-v4.0.0"     
-    ##  [7] "LRAA-v0.51.0"       "Mandalorion-v4.5.0" "StringTie-v3.0.3"  
+    ##  [7] "LRAA-v0.53.0"       "Mandalorion-v4.5.0" "StringTie-v3.0.3"  
     ## [10] "TALON-v6.0"         "Isosceles"
 
 ``` r

@@ -19,7 +19,7 @@ refTSS v4.1 (from `../isoform_end_accuracy/data`), DEXSeq site events, UniProt (
 | table, tiers, primary L | `bin/assemble.py`, `bin/summarize.py` | `out/candidates.full.tsv.gz`, `candidates.tsv`, `out/tier_counts*.tsv`, `out/atlas_background.tsv` |
 | FTD figure example by rule (core, N-truncated, FSM reads for L and S; since 2026-11-08 also a GENCODE L CDS and >= 10 reads fitting L from its TSS) | `bin/select_ftd_example.py` | `out/examples/ftd_example_candidates.tsv` |
 | tool comparison (Supp Fig c, 2026-11-10): per bulk library, a pool of every tool's de novo models + GENCODE scored by the same rules; then each tool's own strict ISM isoforms (S from the tool, L from the tool or GENCODE), starts judged supported / truncation-like / not judged. `bin/tool_recall.py` (shared pool targets) is the earlier version, kept but no longer cited | `bin/run_pool.sh` (`bin/make_pool_gtf.py`, then the per-dataset steps on each pool), `bin/tool_own_ism.py` (`make tools`) | `out/pool/`, `out/scored/*_pool.*`, `out/tool_own_ism.tsv`, `out/tool_own_ism.pooled.tsv` |
-| 10 examples + the FTD example, UniProt | `bin/make_examples.py`, `bin/uniprot_features.py` | `out/examples/` (incl. `read_starts_locus.tsv`), `out/next_candidates.tsv` |
+| 10 examples + the pinned (CFD, UHRR) and FTD examples of the Supp Fig, UniProt | `bin/make_examples.py`, `bin/uniprot_features.py` | `out/examples/` (incl. `read_starts_locus.tsv`), `out/next_candidates.tsv` |
 
 Key columns of `candidates.tsv`: `class` (strict_ISM, TSS_in_L_intron, TSS_past_L_exon); `peak` (site);
 `n_site`, `n_inf`, `n_cap`, `cap_frac`; `cage_dist`, `reftss_dist`; `ev_*` (each evidence);

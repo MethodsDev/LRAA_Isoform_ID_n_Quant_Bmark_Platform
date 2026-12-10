@@ -20,10 +20,10 @@ is worth reading. Most ISM S models are not of this kind: at uncapped
 pile-ups CAGE hits are at background (3% vs 9% in PBMC, 5% vs 4% in
 ALS), against 86% and 92% at capped ones.
 
-The paper’s Supp Fig draws COMT, CORO1B and RECQL4 (chosen by the user)
-and an FTD example chosen by rule (“The FTD example of the Supp Fig”
-below); choosing a figure gene is the user’s decision. `candidates.tsv`
-has every pair.
+The paper’s Supp Fig draws COMT, CORO1B, CFD (in UHRR; chosen by the
+user 2026-12-07, replacing RECQL4) and an FTD example chosen by rule
+(“The FTD example of the Supp Fig” below); choosing a figure gene is the
+user’s decision. `candidates.tsv` has every pair.
 
 ## Definitions
 
@@ -247,6 +247,15 @@ v0.50.0 tables on 2026-11-10, numbers inline):
 ### TMTC4
 
 ![](ISM_internal_TSS_files/figure-gfm/examples-10.png)<!-- -->
+
+## The pinned example of the Supp Fig
+
+CFD, drawn from UHRR: 70 reads at the site, 81% capped, 253 -\> 214 aa.
+UniProt features lost: Signal 1-20; Propeptide Activation peptide 21-25.
+It passes the same rule as the 10 examples but ranks below them; it is
+pinned in `bin/make_examples.py`.
+
+![](ISM_internal_TSS_files/figure-gfm/pinexample-1.png)<!-- -->
 
 ## The FTD example of the Supp Fig
 

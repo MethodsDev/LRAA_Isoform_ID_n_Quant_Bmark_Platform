@@ -67,7 +67,7 @@ iso_plot = function(ds) {
         labs(x = NULL, title = sprintf("%s isoforms (splice patterns counted once)", TITLE[[ds]])) +
         theme_paper() +
         theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
-              strip.placement = "outside",
+              strip.placement = "outside", strip.clip = "off",   # angled labels must not be clipped by the strip box
               strip.text.x = element_text(angle = 45, hjust = 1, vjust = 1, size = PAPER$small_size),
               panel.spacing.x = unit(0.8, "mm"),
               panel.border = element_rect(fill = NA, linewidth = PAPER$line),

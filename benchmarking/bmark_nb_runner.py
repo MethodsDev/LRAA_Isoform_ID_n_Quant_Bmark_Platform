@@ -134,7 +134,7 @@ def execute_notebook_isolated(notebook_to_run, notebook_output, inputs_dict):
                 cmdstr,
                 text=True,
                 env=env,
-                timeout=3600,
+                timeout=10800,
                 shell=True,
             )
 
@@ -183,6 +183,17 @@ def main():
     )
     parser.add_argument(
         "--truth_quant", required=False, type=str, help="truth quant file"
+    )
+    parser.add_argument(
+        "--truth_restrict_gtf",
+        required=False,
+        default=None,
+        type=str,
+        help=(
+            "optional GTF of the reference transcripts (e.g. GENCODE basic) whose intron "
+            "chains form the scored identification truth; other reference chains are left "
+            "unscored. The unrestricted tables are also written, as *.all_chains.tsv"
+        ),
     )
     parser.add_argument(
         "--Venn_mode",
@@ -248,6 +259,10 @@ def main():
     }
     if args.truth_reduced_gtf is not None:
         inputs_dict["REF_reduced_gtf_file"] = args.truth_reduced_gtf
+    if args.truth_restrict_gtf is not None:
+        if args.analysisType not in ("ref_free", "ref_guided"):
+            raise ValueError("--truth_restrict_gtf applies to ref_free and ref_guided only")
+        inputs_dict["REF_truth_restrict_gtf_file"] = os.path.abspath(args.truth_restrict_gtf)
 
     template_notebook = analysisType_to_notebook[args.analysisType]
 

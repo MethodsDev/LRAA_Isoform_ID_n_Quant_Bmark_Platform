@@ -20,12 +20,12 @@ df %>% head()
 ```
 
     ##            Tool  data_name   Metric     Value
-    ## 1  LRAA-v0.51.0 SGNex_A549 knownTPR 0.2506480
-    ## 2  LRAA-v0.51.0 SGNex_A549 novelFDR 0.3349503
-    ## 3  LRAA-v0.51.0 SGNex_A549       F1 0.3640795
-    ## 4 Bambu-v3.12.1 SGNex_A549 knownTPR 0.1585671
-    ## 5 Bambu-v3.12.1 SGNex_A549 novelFDR 0.5391135
-    ## 6 Bambu-v3.12.1 SGNex_A549       F1 0.2359545
+    ## 1  LRAA-v0.53.0 SGNex_A549 knownTPR 0.3464656
+    ## 2  LRAA-v0.53.0 SGNex_A549 novelFDR 0.3794795
+    ## 3  LRAA-v0.53.0 SGNex_A549       F1 0.4446579
+    ## 4 Bambu-v3.12.1 SGNex_A549 knownTPR 0.2093983
+    ## 5 Bambu-v3.12.1 SGNex_A549 novelFDR 0.5169713
+    ## 6 Bambu-v3.12.1 SGNex_A549       F1 0.2921474
 
 ``` r
 df = df %>% spread(key=Metric, value=Value) 
@@ -37,13 +37,13 @@ df = df %>% gather(key=Metric, value=Value, F1, Recall, Precision) %>% rename(Va
 df %>% head()
 ```
 
-    ##               Tool  data_name Metric       Val
-    ## 1    Bambu-v3.12.1 SGNex_A549     F1 0.2359545
-    ## 2    Bambu-v3.12.1 SGNex_MCF7     F1 0.2434807
-    ## 3  ESPRESSO-v1.6.0 SGNex_A549     F1 0.1759779
-    ## 4  ESPRESSO-v1.6.0 SGNex_MCF7     F1 0.1432209
-    ## 5 IsoQuant-v3.13.0 SGNex_A549     F1 0.2622202
-    ## 6 IsoQuant-v3.13.0 SGNex_MCF7     F1 0.2343924
+    ##              Tool  data_name Metric       Val
+    ## 1   Bambu-v3.12.1 SGNex_A549     F1 0.2921474
+    ## 2   Bambu-v3.12.1 SGNex_MCF7     F1 0.2936303
+    ## 3 ESPRESSO-v1.6.0 SGNex_A549     F1 0.2312380
+    ## 4 ESPRESSO-v1.6.0 SGNex_MCF7     F1 0.1859866
+    ## 5    FLAIR-v3.0.0 SGNex_A549     F1 0.3521445
+    ## 6    FLAIR-v3.0.0 SGNex_MCF7     F1 0.2953741
 
 ``` r
 df2 = df %>% spread(key=Metric, value=Val) %>% mutate(F2 = 2 * (Precision * Recall) / (Precision + Recall) )
@@ -51,17 +51,19 @@ df2 = df %>% spread(key=Metric, value=Val) %>% mutate(F2 = 2 * (Precision * Reca
 df2
 ```
 
-    ##                Tool  data_name        F1 Precision     Recall        F2
-    ## 1     Bambu-v3.12.1 SGNex_A549 0.2359545 0.4608865 0.15856706 0.2359545
-    ## 2     Bambu-v3.12.1 SGNex_MCF7 0.2434807 0.5353163 0.15757592 0.2434807
-    ## 3   ESPRESSO-v1.6.0 SGNex_A549 0.1759779 0.7111949 0.10041192 0.1759779
-    ## 4   ESPRESSO-v1.6.0 SGNex_MCF7 0.1432209 0.8601806 0.07811343 0.1432209
-    ## 5  IsoQuant-v3.13.0 SGNex_A549 0.2622202 0.9251577 0.15275849 0.2622202
-    ## 6  IsoQuant-v3.13.0 SGNex_MCF7 0.2343924 0.9607768 0.13347794 0.2343924
-    ## 7      LRAA-v0.51.0 SGNex_A549 0.3640795 0.6650497 0.25064797 0.3640795
-    ## 8      LRAA-v0.51.0 SGNex_MCF7 0.3319729 0.7262500 0.21516242 0.3319729
-    ## 9  StringTie-v3.0.3 SGNex_A549 0.3723301 0.6701360 0.25777562 0.3723301
-    ## 10 StringTie-v3.0.3 SGNex_MCF7 0.3252822 0.6645172 0.21534758 0.3252822
+    ##                Tool  data_name        F1 Precision    Recall        F2
+    ## 1     Bambu-v3.12.1 SGNex_A549 0.2921474 0.4830287 0.2093983 0.2921474
+    ## 2     Bambu-v3.12.1 SGNex_MCF7 0.2936303 0.5475204 0.2006070 0.2936303
+    ## 3   ESPRESSO-v1.6.0 SGNex_A549 0.2312380 0.7783591 0.1357894 0.2312380
+    ## 4   ESPRESSO-v1.6.0 SGNex_MCF7 0.1859866 0.9047619 0.1036463 0.1859866
+    ## 5      FLAIR-v3.0.0 SGNex_A549 0.3521445 0.6457583 0.2420768 0.3521445
+    ## 6      FLAIR-v3.0.0 SGNex_MCF7 0.2953741 0.7928687 0.1814938 0.2953741
+    ## 7  IsoQuant-v3.13.0 SGNex_A549 0.3462735 0.9571759 0.2113699 0.3462735
+    ## 8  IsoQuant-v3.13.0 SGNex_MCF7 0.3037580 0.9716626 0.1800172 0.3037580
+    ## 9      LRAA-v0.53.0 SGNex_A549 0.4446579 0.6205205 0.3464656 0.4446579
+    ## 10     LRAA-v0.53.0 SGNex_MCF7 0.4035469 0.6875000 0.2855912 0.4035469
+    ## 11 StringTie-v3.0.3 SGNex_A549 0.4603679 0.6561486 0.3545713 0.4603679
+    ## 12 StringTie-v3.0.3 SGNex_MCF7 0.3950701 0.6388125 0.2859604 0.3950701
 
 ``` r
 prog_ranking = df %>% filter(Metric == "F1") %>% group_by(Tool) %>%
@@ -113,8 +115,8 @@ latest_tools = get_latest_tools(df)
 latest_tools
 ```
 
-    ## [1] "Bambu-v3.12.1"    "ESPRESSO-v1.6.0"  "IsoQuant-v3.13.0" "LRAA-v0.51.0"    
-    ## [5] "StringTie-v3.0.3"
+    ## [1] "Bambu-v3.12.1"    "ESPRESSO-v1.6.0"  "FLAIR-v3.0.0"     "IsoQuant-v3.13.0"
+    ## [5] "LRAA-v0.53.0"     "StringTie-v3.0.3"
 
 ``` r
 df %>% filter(Tool %in% c("StringTie", "LRAA"))

@@ -19,12 +19,12 @@ df %>% head()
     ## # A tibble: 6 × 5
     ##   cell_line replicate Tool          Metric    Value
     ##   <chr>     <chr>     <chr>         <chr>     <dbl>
-    ## 1 K562      E0        LRAA-v0.51.0  knownTPR 0.381 
-    ## 2 K562      E0        LRAA-v0.51.0  novelFDR 0.0711
-    ## 3 K562      E0        LRAA-v0.51.0  F1       0.540 
-    ## 4 K562      E0        Bambu-v3.12.1 knownTPR 0.226 
-    ## 5 K562      E0        Bambu-v3.12.1 novelFDR 0.0148
-    ## 6 K562      E0        Bambu-v3.12.1 F1       0.368
+    ## 1 K562      E0        LRAA-v0.53.0  knownTPR 0.528 
+    ## 2 K562      E0        LRAA-v0.53.0  novelFDR 0.0858
+    ## 3 K562      E0        LRAA-v0.53.0  F1       0.670 
+    ## 4 K562      E0        Bambu-v3.12.1 knownTPR 0.330 
+    ## 5 K562      E0        Bambu-v3.12.1 novelFDR 0.0149
+    ## 6 K562      E0        Bambu-v3.12.1 F1       0.494
 
 ``` r
 df = df %>% spread(key=Metric, value=`Value`) 
@@ -36,14 +36,14 @@ df %>% head()
 ```
 
     ## # A tibble: 6 × 6
-    ##   cell_line replicate Tool                  F1 Recall Precision
-    ##   <chr>     <chr>     <chr>              <dbl>  <dbl>     <dbl>
-    ## 1 BT474     E0        Bambu-v3.12.1      0.405  0.255    0.984 
-    ## 2 BT474     E0        ESPRESSO-v1.6.0    0.572  0.416    0.920 
-    ## 3 BT474     E0        IsoQuant-v3.13.0   0.428  0.277    0.942 
-    ## 4 BT474     E0        IsoSeq-v4.0.0      0.118  0.562    0.0662
-    ## 5 BT474     E0        LRAA-v0.51.0       0.564  0.404    0.934 
-    ## 6 BT474     E0        Mandalorion-v4.5.0 0.423  0.272    0.948
+    ##   cell_line replicate Tool                 F1 Recall Precision
+    ##   <chr>     <chr>     <chr>             <dbl>  <dbl>     <dbl>
+    ## 1 BT474     E0        Bambu-v3.12.1    0.526   0.359    0.986 
+    ## 2 BT474     E0        ESPRESSO-v1.6.0  0.675   0.524    0.949 
+    ## 3 BT474     E0        FLAIR-v3.0.0     0.673   0.519    0.956 
+    ## 4 BT474     E0        IsoQuant-v3.13.0 0.537   0.376    0.935 
+    ## 5 BT474     E0        IsoSeq-v4.0.0    0.0922  0.646    0.0497
+    ## 6 BT474     E0        LRAA-v0.53.0     0.685   0.545    0.921
 
 ``` r
 df = df %>% dplyr::select(Tool, F1, Recall, Precision, cell_line, replicate) %>%
@@ -53,14 +53,14 @@ df %>% head()
 ```
 
     ## # A tibble: 6 × 5
-    ##   Tool               cell_line replicate Metric   Val
-    ##   <chr>              <chr>     <chr>     <chr>  <dbl>
-    ## 1 Bambu-v3.12.1      BT474     E0        F1     0.405
-    ## 2 ESPRESSO-v1.6.0    BT474     E0        F1     0.572
-    ## 3 IsoQuant-v3.13.0   BT474     E0        F1     0.428
-    ## 4 IsoSeq-v4.0.0      BT474     E0        F1     0.118
-    ## 5 LRAA-v0.51.0       BT474     E0        F1     0.564
-    ## 6 Mandalorion-v4.5.0 BT474     E0        F1     0.423
+    ##   Tool             cell_line replicate Metric    Val
+    ##   <chr>            <chr>     <chr>     <chr>   <dbl>
+    ## 1 Bambu-v3.12.1    BT474     E0        F1     0.526 
+    ## 2 ESPRESSO-v1.6.0  BT474     E0        F1     0.675 
+    ## 3 FLAIR-v3.0.0     BT474     E0        F1     0.673 
+    ## 4 IsoQuant-v3.13.0 BT474     E0        F1     0.537 
+    ## 5 IsoSeq-v4.0.0    BT474     E0        F1     0.0922
+    ## 6 LRAA-v0.53.0     BT474     E0        F1     0.685
 
 ``` r
 prog_ranking = df %>% filter(Metric == "F1") %>% group_by(Tool) %>%
@@ -112,9 +112,9 @@ latest_tools = get_latest_tools(df)
 latest_tools
 ```
 
-    ## [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "IsoQuant-v3.13.0"  
-    ## [4] "IsoSeq-v4.0.0"      "LRAA-v0.51.0"       "Mandalorion-v4.5.0"
-    ## [7] "StringTie-v3.0.3"
+    ## [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "FLAIR-v3.0.0"      
+    ## [4] "IsoQuant-v3.13.0"   "IsoSeq-v4.0.0"      "LRAA-v0.53.0"      
+    ## [7] "Mandalorion-v4.5.0" "StringTie-v3.0.3"
 
 ``` r
 mean_vals_for_plot = df %>%
@@ -168,14 +168,14 @@ mean_df %>% head()
 
     ## # A tibble: 6 × 4
     ## # Groups:   Tool, cell_line [2]
-    ##   Tool            cell_line Metric    mean_val
-    ##   <fct>           <chr>     <fct>        <dbl>
-    ## 1 ESPRESSO-v1.6.0 BT474     F1           0.572
-    ## 2 ESPRESSO-v1.6.0 BT474     Recall       0.416
-    ## 3 ESPRESSO-v1.6.0 BT474     Precision    0.920
-    ## 4 ESPRESSO-v1.6.0 HG002     F1           0.537
-    ## 5 ESPRESSO-v1.6.0 HG002     Recall       0.376
-    ## 6 ESPRESSO-v1.6.0 HG002     Precision    0.934
+    ##   Tool         cell_line Metric    mean_val
+    ##   <fct>        <chr>     <fct>        <dbl>
+    ## 1 LRAA-v0.53.0 BT474     F1           0.685
+    ## 2 LRAA-v0.53.0 BT474     Recall       0.545
+    ## 3 LRAA-v0.53.0 BT474     Precision    0.921
+    ## 4 LRAA-v0.53.0 HG002     F1           0.663
+    ## 5 LRAA-v0.53.0 HG002     Recall       0.521
+    ## 6 LRAA-v0.53.0 HG002     Precision    0.913
 
 ``` r
  df %>% select(cell_line) %>% unique()

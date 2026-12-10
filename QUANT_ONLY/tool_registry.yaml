@@ -53,12 +53,12 @@
 
 tools:
 
-  - name: LRAA-v0.51.0
+  - name: LRAA-v0.53.0
     family: LRAA
-    quant_pattern: 'LRAA\.v0\.51\.0\..*quant\.expr$'
+    quant_pattern: 'LRAA\.v0\.53\.0\..*quant\.expr$'
     quant_id_col: 1
     quant_tpm_col: 3
-    gtf_pattern: 'LRAA\.v0\.51\.0(\..*)?\.gtf$'
+    gtf_pattern: 'LRAA\.v0\.53\.0(\..*)?\.gtf$'
     color: teal
     display: true
     venn: true

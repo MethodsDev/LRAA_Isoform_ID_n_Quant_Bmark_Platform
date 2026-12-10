@@ -24,21 +24,21 @@ script’s header and in `README.md`.
 
 | dataset | status                         | cage   |    N |
 |:--------|:-------------------------------|:-------|-----:|
-| ALS     | no_transcript_starting_at_site |        |  595 |
-| ALS     | ok                             | multi  |  790 |
-| ALS     | ok                             | none   |   97 |
-| ALS     | ok                             | single | 3909 |
-| ALS     | too_short_or_no_reads          | multi  |    7 |
-| ALS     | too_short_or_no_reads          | none   |    6 |
-| ALS     | too_short_or_no_reads          | single |   26 |
-| PBMC    | no_reads                       |        |    4 |
-| PBMC    | no_transcript_starting_at_site |        |  404 |
-| PBMC    | ok                             | multi  |  894 |
-| PBMC    | ok                             | none   |   61 |
-| PBMC    | ok                             | single | 5388 |
-| PBMC    | too_short_or_no_reads          | multi  |   16 |
-| PBMC    | too_short_or_no_reads          | none   |    5 |
-| PBMC    | too_short_or_no_reads          | single |   46 |
+| ALS     | no_transcript_starting_at_site |        |  638 |
+| ALS     | ok                             | multi  |  921 |
+| ALS     | ok                             | none   |  169 |
+| ALS     | ok                             | single | 4542 |
+| ALS     | too_short_or_no_reads          | multi  |   13 |
+| ALS     | too_short_or_no_reads          | none   |   15 |
+| ALS     | too_short_or_no_reads          | single |   49 |
+| PBMC    | no_reads                       |        |    9 |
+| PBMC    | no_transcript_starting_at_site |        |  426 |
+| PBMC    | ok                             | multi  | 1154 |
+| PBMC    | ok                             | none   |  246 |
+| PBMC    | ok                             | single | 6544 |
+| PBMC    | too_short_or_no_reads          | multi  |   32 |
+| PBMC    | too_short_or_no_reads          | none   |   28 |
+| PBMC    | too_short_or_no_reads          | single |   81 |
 
 Genes with exactly one LRAA TSS site, by outcome. Used: status ok and
 CAGE single or none.
@@ -62,14 +62,14 @@ or a cluster.
 | dataset | class                |  500 | 1000 | 1500 | 2000 | 3000 |
 |:--------|:---------------------|-----:|-----:|-----:|-----:|-----:|
 | ALS     | Astrocyte            | 0.42 | 0.09 | 0.02 | 0.00 | 0.00 |
-| ALS     | Excitatory neuron    | 0.25 | 0.03 | 0.00 | 0.00 | 0.00 |
+| ALS     | Excitatory neuron    | 0.26 | 0.03 | 0.01 | 0.00 | 0.00 |
 | ALS     | Inhibitory neuron    | 0.23 | 0.02 | 0.00 | 0.00 | 0.00 |
-| ALS     | Microglia            | 0.37 | 0.06 | 0.01 | 0.00 | 0.00 |
+| ALS     | Microglia            | 0.38 | 0.06 | 0.01 | 0.00 | 0.00 |
 | ALS     | OPC                  | 0.42 | 0.08 | 0.02 | 0.00 | 0.00 |
 | ALS     | Oligodendrocyte      | 0.44 | 0.09 | 0.02 | 0.00 | 0.00 |
 | ALS     | Vascular / meningeal | 0.43 | 0.09 | 0.02 | 0.00 | 0.00 |
-| PBMC    | B                    | 0.73 | 0.41 | 0.20 | 0.07 | 0.01 |
-| PBMC    | CD4 T                | 0.70 | 0.38 | 0.18 | 0.07 | 0.01 |
+| PBMC    | B                    | 0.74 | 0.41 | 0.20 | 0.07 | 0.01 |
+| PBMC    | CD4 T                | 0.71 | 0.38 | 0.18 | 0.07 | 0.01 |
 | PBMC    | CD8 T / NK           | 0.70 | 0.37 | 0.17 | 0.06 | 0.00 |
 | PBMC    | Monocyte / DC        | 0.57 | 0.21 | 0.08 | 0.02 | 0.00 |
 
@@ -85,8 +85,8 @@ the gene’s length, K_cluster(L).
 
 | dataset | gene_clusters | genes | cor_pred_obs | median_abs_err |
 |:--------|--------------:|------:|-------------:|---------------:|
-| ALS     |          9795 |  2474 |        0.953 |          0.000 |
-| PBMC    |         17464 |  3484 |        0.947 |          0.236 |
+| ALS     |         10674 |  2753 |        0.954 |          0.000 |
+| PBMC    |         19291 |  3897 |        0.947 |          0.233 |
 
 **Variance decomposition.** A binomial GLM of the per gene x cluster
 reach counts, adding terms in turn: log(L), then cluster, then gene. The
@@ -97,29 +97,29 @@ beyond binomial noise.
 
 | dataset | term | share_of_null_deviance | cluster_alone | resid_dev_per_df |
 |:---|:---|---:|---:|---:|
-| PBMC | log(L) | 0.697 | NA | NA |
-| PBMC | \+ cluster | 0.050 | 0.146 | NA |
-| PBMC | \+ gene (beyond its length) | 0.244 | NA | NA |
-| PBMC | residual (gene x cluster) | 0.009 | NA | 5.076 |
-| ALS | log(L) | 0.901 | NA | NA |
-| ALS | \+ cluster | 0.049 | 0.097 | NA |
-| ALS | \+ gene (beyond its length) | 0.043 | NA | NA |
-| ALS | residual (gene x cluster) | 0.007 | NA | 1.232 |
+| PBMC | log(L) | 0.701 | NA | NA |
+| PBMC | \+ cluster | 0.053 | 0.147 | NA |
+| PBMC | \+ gene (beyond its length) | 0.237 | NA | NA |
+| PBMC | residual (gene x cluster) | 0.010 | NA | 5.102 |
+| ALS | log(L) | 0.876 | NA | NA |
+| ALS | \+ cluster | 0.043 | 0.102 | NA |
+| ALS | \+ gene (beyond its length) | 0.074 | NA | NA |
+| ALS | residual (gene x cluster) | 0.007 | NA | 1.226 |
 
 Mixed model: reach ~ log(L) + cluster + (1 \| gene)
 
 | dataset | gene SD (logit) | cluster range (logit, max - min) | length effect per SD of log L (logit) |
 |:---|---:|---:|---:|
-| PBMC | 1.03 | 1.47 | -4.04 |
-| ALS | 1.08 | 1.67 | -6.38 |
+| PBMC | 1.05 | 1.48 | -3.92 |
+| ALS | 1.05 | 1.71 | -6.40 |
 
 Spearman correlation of the per-gene effect (higher = reaches the TSS
 more often than its length and cluster predict) with gene features
 
 | dataset | GC of first 100 nt | log length | first exon length | log reads (expression) |
 |:---|---:|---:|---:|---:|
-| ALS | 0.02 | 0.06 | -0.06 | 0.09 |
-| PBMC | 0.08 | -0.01 | 0.08 | 0.03 |
+| ALS | 0.02 | 0.07 | -0.05 | 0.08 |
+| PBMC | 0.08 | -0.02 | 0.03 | 0.06 |
 
 ![](tss_5prime_completeness_files/figure-gfm/gene_effect_consistency-1.png)<!-- -->
 
@@ -142,18 +142,18 @@ whose upstream genomic base is G (`upstream_G = 1`) and is not.
 
 | dataset | upstream_G | five_class |     G | noclip | other |
 |:--------|-----------:|:-----------|------:|-------:|------:|
-| ALS     |          0 | TSS        | 0.467 |  0.463 | 0.070 |
-| ALS     |          0 | near       | 0.050 |  0.686 | 0.264 |
-| ALS     |          0 | body       | 0.013 |  0.845 | 0.142 |
-| ALS     |          1 | TSS        |    NA |  0.715 | 0.285 |
-| ALS     |          1 | near       |    NA |  0.682 | 0.318 |
+| ALS     |          0 | TSS        | 0.464 |  0.467 | 0.069 |
+| ALS     |          0 | near       | 0.051 |  0.692 | 0.257 |
+| ALS     |          0 | body       | 0.013 |  0.842 | 0.144 |
+| ALS     |          1 | TSS        |    NA |  0.737 | 0.263 |
+| ALS     |          1 | near       |    NA |  0.689 | 0.311 |
 | ALS     |          1 | body       |    NA |  0.815 | 0.185 |
-| PBMC    |          0 | TSS        | 0.655 |  0.251 | 0.094 |
-| PBMC    |          0 | near       | 0.101 |  0.798 | 0.101 |
-| PBMC    |          0 | body       | 0.014 |  0.771 | 0.215 |
-| PBMC    |          1 | TSS        |    NA |  0.732 | 0.268 |
-| PBMC    |          1 | near       |    NA |  0.822 | 0.178 |
-| PBMC    |          1 | body       | 0.000 |  0.818 | 0.182 |
+| PBMC    |          0 | TSS        | 0.651 |  0.254 | 0.094 |
+| PBMC    |          0 | near       | 0.092 |  0.807 | 0.101 |
+| PBMC    |          0 | body       | 0.014 |  0.775 | 0.210 |
+| PBMC    |          1 | TSS        | 0.000 |  0.749 | 0.251 |
+| PBMC    |          1 | near       |    NA |  0.823 | 0.177 |
+| PBMC    |          1 | body       | 0.000 |  0.819 | 0.181 |
 
 Share of reads by 5’ clip class. TSS: starts within 50 nt of the gene’s
 TSS; near: 50-100 nt downstream; body: \> 100 nt downstream
@@ -164,8 +164,8 @@ TSS; near: 50-100 nt downstream; body: \> 100 nt downstream
 
 | dataset | genes | median_TSS | median_body | share_genes_TSS_higher |
 |:--------|------:|-----------:|------------:|-----------------------:|
-| ALS     |   879 |       0.45 |        0.01 |                   0.98 |
-| PBMC    |  2398 |       0.63 |        0.01 |                   1.00 |
+| ALS     |   999 |       0.45 |        0.01 |                   0.98 |
+| PBMC    |  2689 |       0.63 |        0.01 |                   1.00 |
 
 ### At the high-confidence TSS events’ sites
 
@@ -178,8 +178,8 @@ varies from read to read, so most sites have enough such reads.
 
 | dataset | site_pairs | median_U | median_D | share_D_lower |
 |:--------|-----------:|---------:|---------:|--------------:|
-| ALS     |         37 |     0.48 |     0.46 |          0.59 |
-| PBMC    |        896 |     0.63 |     0.62 |          0.54 |
+| ALS     |         36 |     0.48 |     0.45 |          0.61 |
+| PBMC    |        901 |     0.63 |     0.62 |          0.54 |
 
 ## D. A completeness-aware degradation threshold, simulated on the existing events
 
@@ -214,105 +214,105 @@ by.
 
 | dataset | outcome                       | events | genes |
 |:--------|:------------------------------|-------:|------:|
-| ALS     | exempt (D not in U molecules) |     99 |    24 |
+| ALS     | exempt (D not in U molecules) |     95 |    23 |
 | ALS     | flagged                       |     18 |     3 |
-| ALS     | not assessable                |      7 |     2 |
-| ALS     | retained                      |     16 |     6 |
-| PBMC    | exempt (D not in U molecules) |   2443 |   290 |
-| PBMC    | flagged                       |     28 |    15 |
+| ALS     | not assessable                |      9 |     3 |
+| ALS     | retained                      |     14 |     5 |
+| PBMC    | exempt (D not in U molecules) |   2459 |   292 |
+| PBMC    | flagged                       |     31 |    17 |
 | PBMC    | not assessable                |     16 |     3 |
-| PBMC    | retained                      |   2557 |   401 |
+| PBMC    | retained                      |   2556 |   399 |
 
 High-confidence TSS events under the simulated threshold (factor 2,
 corrected shift 0.2)
 
 | dataset | flag1 | flag2 | both | assessable |
 |:--------|------:|------:|-----:|-----------:|
-| ALS     |    18 |     6 |    6 |         34 |
-| PBMC    |     4 |    28 |    4 |       2585 |
+| ALS     |    18 |     6 |    6 |         32 |
+| PBMC    |     4 |    31 |    4 |       2587 |
 
 Which rule flags
 
 | dataset | events | 1.5 |   2 |   3 |
 |:--------|-------:|----:|----:|----:|
-| ALS     |    140 |  12 |  18 |  18 |
-| PBMC    |   5044 |  28 |  28 |  39 |
+| ALS     |    136 |  12 |  18 |  18 |
+| PBMC    |   5062 |  31 |  31 |  42 |
 
 Flagged events by the flag-1 factor
 
 | dataset | fav_class            | events | flagged | exempt |
 |:--------|:---------------------|-------:|--------:|-------:|
-| ALS     | Excitatory neuron    |     44 |       5 |     27 |
-| ALS     | Astrocyte            |     23 |       0 |     19 |
-| ALS     | Oligodendrocyte      |     20 |       0 |     18 |
+| ALS     | Excitatory neuron    |     41 |       5 |     26 |
+| ALS     | Astrocyte            |     22 |       0 |     18 |
+| ALS     | Oligodendrocyte      |     21 |       0 |     17 |
 | ALS     | Inhibitory neuron    |     20 |      12 |      8 |
-| ALS     | Vascular / meningeal |     14 |       1 |      8 |
+| ALS     | Vascular / meningeal |     13 |       1 |      7 |
 | ALS     | OPC                  |     12 |       0 |     12 |
 | ALS     | Microglia            |      7 |       0 |      7 |
-| PBMC    | Monocyte / DC        |   1892 |      13 |    662 |
-| PBMC    | CD4 T                |   1349 |       6 |    870 |
-| PBMC    | CD8 T / NK           |   1179 |       7 |    632 |
-| PBMC    | B                    |    624 |       2 |    279 |
+| PBMC    | Monocyte / DC        |   1895 |      14 |    667 |
+| PBMC    | CD4 T                |   1345 |       7 |    865 |
+| PBMC    | CD8 T / NK           |   1178 |       8 |    630 |
+| PBMC    | B                    |    644 |       2 |    297 |
 
 By the class of the cluster favouring D
 
 | dataset | gene_symbol | events | flagged | exempt | retained | median_D_in_U_body | median_r_fav |
 |:---|:---|---:|---:|---:|---:|---:|---:|
-| PBMC | AIF1 | 9 | 0 | 9 | 0 | 0.001 | 0.043 |
-| PBMC | EMP3 | 35 | 0 | 0 | 35 | 0.932 | 0.068 |
+| PBMC | AIF1 | 9 | 0 | 9 | 0 | 0.001 | 0.046 |
+| PBMC | EMP3 | 35 | 0 | 0 | 35 | 0.932 | 0.067 |
 | PBMC | SELENOH | 33 | 0 | 0 | 33 | 0.999 | 0.052 |
 
 Showcase genes
 
 | monocyte_favours_downstream | events | flagged | exempt |
 |:----------------------------|-------:|--------:|-------:|
-| TRUE                        |   1892 |      13 |    662 |
-| FALSE                       |   3152 |      15 |   1781 |
+| TRUE                        |   1895 |      14 |    667 |
+| FALSE                       |   3167 |      17 |   1792 |
 
 PBMC: events where a monocyte / DC cluster favours the downstream site
 
 | dataset | outcome | events | agree | agree_strong | disagree_strong |
 |:---|:---|---:|---:|---:|---:|
-| ALS | exempt (D not in U molecules) | 23 | 0.91 | 7 | 0 |
-| ALS | retained | 2 | 0.00 | 0 | 0 |
-| PBMC | exempt (D not in U molecules) | 1886 | 0.94 | 1233 | 11 |
-| PBMC | flagged | 21 | 0.90 | 0 | 0 |
+| ALS | exempt (D not in U molecules) | 22 | 0.91 | 7 | 0 |
+| ALS | retained | 1 | 0.00 | 0 | 0 |
+| PBMC | exempt (D not in U molecules) | 1908 | 0.94 | 1253 | 7 |
+| PBMC | flagged | 24 | 0.92 | 1 | 0 |
 | PBMC | not assessable | 16 | 0.50 | 6 | 0 |
-| PBMC | retained | 1982 | 0.84 | 1018 | 2 |
+| PBMC | retained | 1986 | 0.84 | 1017 | 2 |
 
 CAGE direction agreement (events with CAGE at both sites and separable
 cell types) by outcome
 
 | dataset | outcome                       | events | no_CAGE_peak_at_a_site |
 |:--------|:------------------------------|-------:|-----------------------:|
-| ALS     | exempt (D not in U molecules) |     99 |                     13 |
+| ALS     | exempt (D not in U molecules) |     95 |                     13 |
 | ALS     | flagged                       |     18 |                     18 |
-| ALS     | not assessable                |      7 |                      7 |
-| ALS     | retained                      |     16 |                      7 |
-| PBMC    | exempt (D not in U molecules) |   2443 |                    224 |
-| PBMC    | flagged                       |     28 |                      5 |
+| ALS     | not assessable                |      9 |                      7 |
+| ALS     | retained                      |     14 |                      7 |
+| PBMC    | exempt (D not in U molecules) |   2459 |                    216 |
+| PBMC    | flagged                       |     31 |                      5 |
 | PBMC    | not assessable                |     16 |                      0 |
-| PBMC    | retained                      |   2557 |                    168 |
+| PBMC    | retained                      |   2556 |                    165 |
 
 Events lacking a CAGE peak at one of the two sites, by outcome
 
 | gene_symbol | fav | oth | D_A | U_A | D_B | U_B | D_in_U_body | d_U | d_D | r_fav | obs_shift | corr_shift | outcome |
 |:---|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---|
-| S100A13 | Cluster_10 | Cluster_7 | 1 | 22 | 11 | 0 | 0.042 | 579.0 | 734 | 0.091 | 0.96 | 1.00 | exempt (D not in U molecules) |
+| S100A13 | Cluster_10 | Cluster_7 | 1 | 22 | 11 | 0 | 0.042 | 579.0 | 734 | 0.094 | 0.96 | 1.00 | exempt (D not in U molecules) |
 | RTN4 | Cluster_8 | Cluster_3 | 1 | 14 | 52 | 3 | 0.000 | 1474.0 | NA | NA | 0.88 | NA | exempt (D not in U molecules) |
 | ZNF638 | Cluster_2 | Cluster_3 | 32 | 0 | 6 | 34 | 0.000 | 839.0 | NA | NA | 0.85 | NA | exempt (D not in U molecules) |
 | DST | Cluster_0 | Cluster_2 | 1 | 63 | 88 | 14 | 0.000 | 888.0 | NA | NA | 0.85 | NA | exempt (D not in U molecules) |
-| EEF1D | Cluster_1 | Cluster_10 | 9 | 61 | 80 | 6 | 0.838 | 979.0 | 260 | 6.258 | 0.80 | 0.88 | not assessable |
+| EEF1D | Cluster_1 | Cluster_10 | 9 | 61 | 80 | 6 | 0.838 | 979.0 | 260 | 6.175 | 0.80 | 0.88 | not assessable |
 | ZBTB20 | Cluster_7 | Cluster_9 | 25 | 7 | 0 | 20 | 0.000 | 457.5 | NA | NA | 0.78 | NA | exempt (D not in U molecules) |
-| MIR9-1HG | Cluster_3 | Cluster_8 | 14 | 4 | 0 | 27 | 0.004 | 569.0 | 644 | 0.118 | 0.78 | 0.77 | exempt (D not in U molecules) |
-| SSNA1 | Cluster_3 | Cluster_8 | 19 | 9 | 1 | 29 | 0.969 | 882.0 | 715 | 0.271 | 0.65 | 0.65 | retained |
+| MIR9-1HG | Cluster_3 | Cluster_8 | 14 | 4 | 0 | 27 | 0.004 | 569.0 | 644 | 0.117 | 0.78 | 0.77 | exempt (D not in U molecules) |
+| SSNA1 | Cluster_3 | Cluster_8 | 19 | 9 | 1 | 29 | 0.969 | 882.0 | 715 | 0.273 | 0.65 | 0.65 | retained |
 | CALD1 | Cluster_3 | Cluster_10 | 29 | 51 | 74 | 1 | 0.000 | 686.5 | NA | NA | 0.62 | NA | exempt (D not in U molecules) |
 | ARPP19 | Cluster_8 | Cluster_0 | 7 | 11 | 145 | 2 | 0.000 | 1217.0 | NA | NA | 0.60 | NA | exempt (D not in U molecules) |
 | HOOK2 | Cluster_0 | Cluster_1 | 8 | 13 | 30 | 1 | 0.000 | 803.0 | NA | NA | 0.59 | NA | exempt (D not in U molecules) |
 | TNRC6B | Cluster_4 | Cluster_3 | 23 | 3 | 8 | 17 | 0.000 | 498.0 | NA | NA | 0.56 | NA | exempt (D not in U molecules) |
-| HSP90AB1 | Cluster_1 | Cluster_7 | 60 | 36 | 11 | 105 | 0.016 | 804.0 | 602 | 0.665 | 0.53 | 0.50 | exempt (D not in U molecules) |
-| S100A6 | Cluster_10 | Cluster_8 | 38 | 50 | 228 | 11 | 0.728 | 669.0 | 433 | 0.250 | 0.52 | 0.70 | retained |
-| PANTR1 | Cluster_8 | Cluster_3 | 10 | 19 | 50 | 8 | 0.010 | 603.5 | 87 | 0.127 | 0.52 | 0.56 | exempt (D not in U molecules) |
+| HSP90AB1 | Cluster_1 | Cluster_7 | 60 | 36 | 11 | 105 | 0.016 | 804.0 | 602 | 0.669 | 0.53 | 0.50 | exempt (D not in U molecules) |
+| S100A6 | Cluster_10 | Cluster_8 | 38 | 50 | 228 | 11 | 0.728 | 669.0 | 433 | 0.247 | 0.52 | 0.70 | retained |
+| PANTR1 | Cluster_8 | Cluster_3 | 10 | 19 | 50 | 8 | 0.010 | 603.5 | 87 | 0.126 | 0.52 | 0.56 | exempt (D not in U molecules) |
 
 ALS: largest observed shifts, one event per gene
 
@@ -325,10 +325,10 @@ not part of the completeness threshold above.
 
 | dataset | capclass | events | genes | no_CAGE_peak_at_a_site | CAGE_assessable | CAGE_agree |
 |:---|:---|---:|---:|---:|---:|---:|
-| ALS | D capped-like | 107 | 28 | 0.19 | 21 | 0.86 |
+| ALS | D capped-like | 104 | 27 | 0.19 | 19 | 0.89 |
 | ALS | D uncapped-like | 31 | 5 | 0.81 | 3 | 1.00 |
-| ALS | too few reads | 2 | 1 | 0.00 | 1 | 0.00 |
-| PBMC | D capped-like | 5011 | 641 | 0.07 | 3899 | 0.89 |
+| ALS | too few reads | 1 | 1 | 0.00 | 1 | 0.00 |
+| PBMC | D capped-like | 5029 | 642 | 0.07 | 3928 | 0.89 |
 | PBMC | D uncapped-like | 23 | 7 | 0.96 | 1 | 0.00 |
 | PBMC | too few reads | 10 | 5 | 0.50 | 5 | 1.00 |
 
@@ -336,18 +336,19 @@ Cap-signature class vs the completeness threshold’s outcome
 
 | dataset | capclass        | completeness_outcome          |    N |
 |:--------|:----------------|:------------------------------|-----:|
-| ALS     | D capped-like   | exempt (D not in U molecules) |   87 |
+| ALS     | D capped-like   | exempt (D not in U molecules) |   84 |
 | ALS     | D capped-like   | flagged                       |    5 |
-| ALS     | D capped-like   | retained                      |   15 |
+| ALS     | D capped-like   | not assessable                |    2 |
+| ALS     | D capped-like   | retained                      |   13 |
 | ALS     | D uncapped-like | exempt (D not in U molecules) |   10 |
 | ALS     | D uncapped-like | flagged                       |   13 |
 | ALS     | D uncapped-like | not assessable                |    7 |
 | ALS     | D uncapped-like | retained                      |    1 |
-| ALS     | too few reads   | exempt (D not in U molecules) |    2 |
-| PBMC    | D capped-like   | exempt (D not in U molecules) | 2418 |
-| PBMC    | D capped-like   | flagged                       |   26 |
+| ALS     | too few reads   | exempt (D not in U molecules) |    1 |
+| PBMC    | D capped-like   | exempt (D not in U molecules) | 2434 |
+| PBMC    | D capped-like   | flagged                       |   29 |
 | PBMC    | D capped-like   | not assessable                |   16 |
-| PBMC    | D capped-like   | retained                      | 2551 |
+| PBMC    | D capped-like   | retained                      | 2550 |
 | PBMC    | D uncapped-like | exempt (D not in U molecules) |   18 |
 | PBMC    | D uncapped-like | flagged                       |    2 |
 | PBMC    | D uncapped-like | retained                      |    3 |

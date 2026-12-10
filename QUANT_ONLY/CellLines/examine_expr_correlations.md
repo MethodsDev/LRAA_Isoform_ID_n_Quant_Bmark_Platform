@@ -8,8 +8,8 @@ expr_cors = read.csv("all_expr_correlations.tsv", header=T, sep="\t", check.name
 expr_cors %>% head()
 ```
 
-    ##            methodA LRAA-v0.51.0 ESPRESSO-v1.6.0 FLAIR-v3.0.0 FLAMES-v0.1
-    ## 1     LRAA-v0.51.0    1.0000000       0.9167111    0.9052156   0.7710330
+    ##            methodA LRAA-v0.53.0 ESPRESSO-v1.6.0 FLAIR-v3.0.0 FLAMES-v0.1
+    ## 1     LRAA-v0.53.0    1.0000000       0.9167111    0.9052156   0.7710330
     ## 2  ESPRESSO-v1.6.0    0.9167111       1.0000000    0.8549684   0.8239118
     ## 3     FLAIR-v3.0.0    0.9052156       0.8549684    1.0000000   0.7149560
     ## 4      FLAMES-v0.1    0.7710330       0.8239118    0.7149560   1.0000000
@@ -47,9 +47,9 @@ expr_cors %>% head()
 ```
 
     ## # A tibble: 6 × 16
-    ##   methodA          `LRAA-v0.51.0` `ESPRESSO-v1.6.0` `FLAIR-v3.0.0` `FLAMES-v0.1`
+    ##   methodA          `LRAA-v0.53.0` `ESPRESSO-v1.6.0` `FLAIR-v3.0.0` `FLAMES-v0.1`
     ##   <chr>                     <dbl>             <dbl>          <dbl>         <dbl>
-    ## 1 LRAA-v0.51.0              1                 0.917          0.905         0.771
+    ## 1 LRAA-v0.53.0              1                 0.917          0.905         0.771
     ## 2 ESPRESSO-v1.6.0           0.917             1              0.855         0.824
     ## 3 FLAIR-v3.0.0              0.905             0.855          1             0.715
     ## 4 FLAMES-v0.1               0.771             0.824          0.715         1    
@@ -71,12 +71,12 @@ expr_cors %>% head()
     ## # A tibble: 6 × 5
     ##   methodA          cell_line replicate methodB      cor_val
     ##   <chr>            <chr>     <chr>     <chr>          <dbl>
-    ## 1 LRAA-v0.51.0     K562      E0        LRAA-v0.51.0   1    
-    ## 2 ESPRESSO-v1.6.0  K562      E0        LRAA-v0.51.0   0.917
-    ## 3 FLAIR-v3.0.0     K562      E0        LRAA-v0.51.0   0.905
-    ## 4 FLAMES-v0.1      K562      E0        LRAA-v0.51.0   0.771
-    ## 5 IsoQuant-v3.13.0 K562      E0        LRAA-v0.51.0   0.925
-    ## 6 Isosceles-v0.2.0 K562      E0        LRAA-v0.51.0   0.958
+    ## 1 LRAA-v0.53.0     K562      E0        LRAA-v0.53.0   1    
+    ## 2 ESPRESSO-v1.6.0  K562      E0        LRAA-v0.53.0   0.917
+    ## 3 FLAIR-v3.0.0     K562      E0        LRAA-v0.53.0   0.905
+    ## 4 FLAMES-v0.1      K562      E0        LRAA-v0.53.0   0.771
+    ## 5 IsoQuant-v3.13.0 K562      E0        LRAA-v0.53.0   0.925
+    ## 6 Isosceles-v0.2.0 K562      E0        LRAA-v0.53.0   0.958
 
 ``` r
 # determine mean cor_val across replicates
@@ -140,7 +140,7 @@ latest_methods
 
     ##  [1] "Bambu-v3.12.1"        "ESPRESSO-v1.6.0"      "FLAIR-v3.0.0"        
     ##  [4] "FLAMES-v0.1"          "IsoQuant-v3.13.0"     "IsoSeq-v4.0.0"       
-    ##  [7] "Isosceles-v0.2.0"     "LRAA-v0.51.0"         "Mandalorion-v4.5.0"  
+    ##  [7] "Isosceles-v0.2.0"     "LRAA-v0.53.0"         "Mandalorion-v4.5.0"  
     ## [10] "Oarfish_align-v0.9.4" "Oarfish_reads-v0.9.4" "StringTie-v3.0.3"    
     ## [13] "TALON-v6.0"
 

@@ -18,12 +18,12 @@
 
 tools:
 
-  - name: LRAA-v0.51.0
+  - name: LRAA-v0.53.0
     family: LRAA
-    quant_pattern: 'LRAA\.v0\.51\.0\..*quant\.expr$'
+    quant_pattern: 'LRAA\.v0\.53\.0\..*quant\.expr$'
     quant_id_col: 1
     quant_tpm_col: 3
-    gtf_pattern: 'LRAA\.v0\.51\.0(\..*)?\.gtf$'
+    gtf_pattern: 'LRAA\.v0\.53\.0(\..*)?\.gtf$'
     gtf_converter: strip_blanks
     gtf_source: own
     color: mediumorchid
@@ -43,11 +43,10 @@ tools:
 
   - name: FLAIR-v3.0.0
     family: FLAIR
-    quant_pattern: 'flair-v3\.0\.0\.counts\.tsv$'
+    quant_pattern: 'ref-guided\.flair-transcriptome-v3\.0\.0\.counts\.tsv$'
     quant_id_col: 0
     quant_tpm_col: 1
-    # v3.0.0's GTF has an extra .flair. infix the older form lacks.
-    gtf_pattern: 'flair-v3\.0\.0\.flair\.gtf$'
+    gtf_pattern: 'ref-guided\.flair-transcriptome-v3\.0\.0\.flair\.gtf$'
     gtf_source: own
     color: hotpink
     display: true
@@ -135,10 +134,10 @@ tools:
 
   - name: Bambu-v3.12.1
     family: Bambu
-    quant_pattern: 'Ref-Guided\.bambu-v3\.12\.1\.bambu\.counts\.txt$'
+    quant_pattern: 'Ref-Guided\.NDR1\.bambu-v3\.12\.1\.bambu\.counts\.txt$'
     quant_id_col: 0
     quant_tpm_col: 2
-    gtf_pattern: 'Ref-Guided\.bambu-v3\.12\.1\.bambu\.gtf$'
+    gtf_pattern: 'Ref-Guided\.NDR1\.bambu-v3\.12\.1\.bambu\.gtf$'
     gtf_source: own
     color: forestgreen
     display: true

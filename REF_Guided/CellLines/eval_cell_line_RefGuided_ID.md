@@ -71,7 +71,7 @@ cat("F1 consistency check passed for", nrow(f1_check), "tool x sample x level ro
     "max |delta| =", signif(max(f1_check$delta, na.rm=TRUE), 3), "\n")
 ```
 
-    ## F1 consistency check passed for 88 tool x sample x level rows; max |delta| = 1.67e-16
+    ## F1 consistency check passed for 88 tool x sample x level rows; max |delta| = 3.05e-16
 
 ``` r
 df %>% count(Level, cell_line) %>% spread(Level, n)
@@ -92,12 +92,12 @@ df %>% head()
     ## # A tibble: 6 × 6
     ##   Tool             cell_line replicate Metric   Val Level    
     ##   <chr>            <chr>     <chr>     <fct>  <dbl> <fct>    
-    ## 1 Bambu-v3.12.1    BT474     E0        F1     0.383 Expressed
-    ## 2 ESPRESSO-v1.6.0  BT474     E0        F1     0.512 Expressed
-    ## 3 FLAIR-v3.0.0     BT474     E0        F1     0.203 Expressed
-    ## 4 FLAMES-v0.1      BT474     E0        F1     0.376 Expressed
-    ## 5 IsoQuant-v3.13.0 BT474     E0        F1     0.450 Expressed
-    ## 6 Isosceles        BT474     E0        F1     0.287 Expressed
+    ## 1 Bambu-v3.12.1    BT474     E0        F1     0.583 Expressed
+    ## 2 ESPRESSO-v1.6.0  BT474     E0        F1     0.597 Expressed
+    ## 3 FLAIR-v3.0.0     BT474     E0        F1     0.609 Expressed
+    ## 4 FLAMES-v0.1      BT474     E0        F1     0.472 Expressed
+    ## 5 IsoQuant-v3.13.0 BT474     E0        F1     0.556 Expressed
+    ## 6 Isosceles        BT474     E0        F1     0.339 Expressed
 
 # Tool selection
 
@@ -135,7 +135,7 @@ latest_tools
 
     ##  [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "FLAIR-v3.0.0"      
     ##  [4] "FLAMES-v0.1"        "IsoQuant-v3.13.0"   "IsoSeq-v4.0.0"     
-    ##  [7] "LRAA-v0.51.0"       "Mandalorion-v4.5.0" "StringTie-v3.0.3"  
+    ##  [7] "LRAA-v0.53.0"       "Mandalorion-v4.5.0" "StringTie-v3.0.3"  
     ## [10] "TALON-v6.0"         "Isosceles"
 
 Tools are ordered within each figure by descending F1 *at the level that
@@ -321,16 +321,16 @@ latest_F1 %>%
 ```
 
     ## # A tibble: 44 × 5
-    ##    Tool               cell_line Expressed  Novel `Expressed - Novel`
-    ##    <chr>              <chr>         <dbl>  <dbl>               <dbl>
-    ##  1 LRAA-v0.51.0       BT474         0.569 0.534               0.0354
-    ##  2 ESPRESSO-v1.6.0    BT474         0.512 0.468               0.0439
-    ##  3 TALON-v6.0         BT474         0.508 0.461               0.047 
-    ##  4 StringTie-v3.0.3   BT474         0.483 0.400               0.0831
-    ##  5 IsoQuant-v3.13.0   BT474         0.450 0.407               0.0434
-    ##  6 Mandalorion-v4.5.0 BT474         0.428 0.420               0.0085
-    ##  7 Bambu-v3.12.1      BT474         0.383 0.269               0.114 
-    ##  8 FLAMES-v0.1        BT474         0.376 0.353               0.023 
-    ##  9 Isosceles          BT474         0.287 0.124               0.164 
-    ## 10 FLAIR-v3.0.0       BT474         0.203 0.0802              0.122 
+    ##    Tool               cell_line Expressed Novel `Expressed - Novel`
+    ##    <chr>              <chr>         <dbl> <dbl>               <dbl>
+    ##  1 LRAA-v0.53.0       BT474         0.676 0.650              0.0252
+    ##  2 FLAIR-v3.0.0       BT474         0.609 0.590              0.0192
+    ##  3 TALON-v6.0         BT474         0.601 0.563              0.0383
+    ##  4 ESPRESSO-v1.6.0    BT474         0.597 0.559              0.0381
+    ##  5 StringTie-v3.0.3   BT474         0.588 0.524              0.0637
+    ##  6 Bambu-v3.12.1      BT474         0.583 0.512              0.0713
+    ##  7 IsoQuant-v3.13.0   BT474         0.556 0.519              0.037 
+    ##  8 Mandalorion-v4.5.0 BT474         0.542 0.543             -0.0007
+    ##  9 FLAMES-v0.1        BT474         0.472 0.453              0.0187
+    ## 10 Isosceles          BT474         0.339 0.155              0.184 
     ## # ℹ 34 more rows

@@ -18,12 +18,12 @@
 
 tools:
 
-  - name: LRAA-v0.51.0
+  - name: LRAA-v0.53.0
     family: LRAA
-    quant_pattern: 'LRAA\.v0\.51\.0\..*quant\.expr$'
+    quant_pattern: 'LRAA\.v0\.53\.0\..*quant\.expr$'
     quant_id_col: 1
     quant_tpm_col: 3
-    gtf_pattern: 'LRAA\.v0\.51\.0(\..*)?\.gtf$'
+    gtf_pattern: 'LRAA\.v0\.53\.0(\..*)?\.gtf$'
     gtf_converter: strip_blanks
     gtf_source: own
     color: mediumorchid
@@ -98,6 +98,17 @@ tools:
     gtf_pattern: 'Ref-Free\.bambu-v3\.12\.1\.bambu\.gtf$'
     gtf_source: own
     color: forestgreen
+    display: true
+    venn: true
+
+  - name: FLAIR-v3.0.0
+    family: FLAIR
+    quant_pattern: 'ref-free\.flair-transcriptome-v3\.0\.0\.counts\.tsv$'
+    quant_id_col: 0
+    quant_tpm_col: 1
+    gtf_pattern: 'ref-free\.flair-transcriptome-v3\.0\.0\.flair\.gtf$'
+    gtf_source: own
+    color: hotpink
     display: true
     venn: true
 

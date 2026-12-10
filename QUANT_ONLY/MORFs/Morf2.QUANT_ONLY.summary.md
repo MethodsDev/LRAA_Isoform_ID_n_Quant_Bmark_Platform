@@ -16,7 +16,7 @@ morf2_pearson_cor_df %>% head()
 
     ##                   name cor_value                        data_name
     ## 1         FLAIR-v3.0.0 0.9457191 ont_merged_annot_compat_1isoform
-    ## 2         LRAA-v0.51.0 0.9456086 ont_merged_annot_compat_1isoform
+    ## 2         LRAA-v0.53.0 0.9456086 ont_merged_annot_compat_1isoform
     ## 3     Isosceles-v0.2.0 0.7924134 ont_merged_annot_compat_1isoform
     ## 4          FLAMES-v0.1 0.7454203 ont_merged_annot_compat_1isoform
     ## 5        Bambu-v3.12.1 0.7318048 ont_merged_annot_compat_1isoform
@@ -51,7 +51,7 @@ morf2_spearman_cor_df %>% head()
 ```
 
     ##                   name cor_value                        data_name
-    ## 1         LRAA-v0.51.0 0.9642353 ont_merged_annot_compat_1isoform
+    ## 1         LRAA-v0.53.0 0.9642353 ont_merged_annot_compat_1isoform
     ## 2         FLAIR-v3.0.0 0.9547624 ont_merged_annot_compat_1isoform
     ## 3        Bambu-v3.12.1 0.8587150 ont_merged_annot_compat_1isoform
     ## 4          FLAMES-v0.1 0.8244441 ont_merged_annot_compat_1isoform
@@ -88,7 +88,7 @@ morf2_median_rel_diff %>% head()
 ```
 
     ##                   name   rel_diff                        data_name
-    ## 1         LRAA-v0.51.0 0.01420329 ont_merged_annot_compat_1isoform
+    ## 1         LRAA-v0.53.0 0.01420329 ont_merged_annot_compat_1isoform
     ## 2 Oarfish_reads-v0.9.4 0.02367004 ont_merged_annot_compat_1isoform
     ## 3 Oarfish_align-v0.9.4 0.02389556 ont_merged_annot_compat_1isoform
     ## 4        Bambu-v3.12.1 0.03052011 ont_merged_annot_compat_1isoform
@@ -167,7 +167,7 @@ morf2_mean_rel_diff %>% head()
 ```
 
     ##                   name  rel_diff                        data_name
-    ## 1         LRAA-v0.51.0 0.1120834 ont_merged_annot_compat_1isoform
+    ## 1         LRAA-v0.53.0 0.1120834 ont_merged_annot_compat_1isoform
     ## 2        Bambu-v3.12.1 0.2555935 ont_merged_annot_compat_1isoform
     ## 3         FLAIR-v3.0.0 0.2565504 ont_merged_annot_compat_1isoform
     ## 4 Oarfish_align-v0.9.4 0.3208770 ont_merged_annot_compat_1isoform
@@ -226,7 +226,7 @@ latest_programs
 
     ##  [1] "Bambu-v3.12.1"        "ESPRESSO-v1.6.0"      "FLAIR-v3.0.0"        
     ##  [4] "FLAMES-v0.1"          "IsoQuant-v3.13.0"     "IsoSeq-v4.0.0"       
-    ##  [7] "Isosceles-v0.2.0"     "LRAA-v0.51.0"         "Mandalorion-v4.5.0"  
+    ##  [7] "Isosceles-v0.2.0"     "LRAA-v0.53.0"         "Mandalorion-v4.5.0"  
     ## [10] "Oarfish_align-v0.9.4" "Oarfish_reads-v0.9.4" "StringTie-v3.0.3"    
     ## [13] "TALON-v6.0"
 
@@ -391,7 +391,7 @@ morf2_oarfish_metrics_df %>% head()
 
     ##                   name       color  spearman pearson_log1p ccc_log1p   kendall
     ## 1         FLAIR-v3.0.0        pink 0.9547624     0.9457191 0.9421868 0.8513079
-    ## 2         LRAA-v0.51.0        teal 0.9642353     0.9456086 0.9440620 0.9251031
+    ## 2         LRAA-v0.53.0        teal 0.9642353     0.9456086 0.9440620 0.9251031
     ## 3     Isosceles-v0.2.0         red 0.8232688     0.7924134 0.7782030 0.7236100
     ## 4          FLAMES-v0.1   gainsboro 0.8244441     0.7454203 0.5079816 0.7265222
     ## 5        Bambu-v3.12.1 forestgreen 0.8587150     0.7318048 0.7045403 0.8056995

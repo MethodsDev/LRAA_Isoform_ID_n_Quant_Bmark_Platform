@@ -20,7 +20,7 @@ SIRVs_pearson_cor_df %>% head()
     ## # A tibble: 6 × 4
     ##   name             cor_value cell_line sirv_set
     ##   <chr>                <dbl> <chr>     <chr>   
-    ## 1 LRAA-v0.51.0         0.194 K562      E0      
+    ## 1 LRAA-v0.53.0         0.194 K562      E0      
     ## 2 ESPRESSO-v1.6.0      0.188 K562      E0      
     ## 3 FLAIR-v3.0.0         0.156 K562      E0      
     ## 4 Isosceles-v0.2.0     0.153 K562      E0      
@@ -70,7 +70,7 @@ SIRVs_spearman_cor_df %>% head()
     ## 2 ESPRESSO-v1.6.0          0.222 K562      E0      
     ## 3 Oarfish_reads-v0.9.4     0.222 K562      E0      
     ## 4 Isosceles-v0.2.0         0.222 K562      E0      
-    ## 5 LRAA-v0.51.0             0.222 K562      E0      
+    ## 5 LRAA-v0.53.0             0.222 K562      E0      
     ## 6 Bambu-v3.12.1            0.222 K562      E0
 
 ``` r
@@ -112,7 +112,7 @@ SIRVs_median_rel_diff %>% head()
     ## # A tibble: 6 × 4
     ##   name                 rel_diff cell_line sirv_set
     ##   <chr>                   <dbl> <chr>     <chr>   
-    ## 1 LRAA-v0.51.0            0.222 K562      E0      
+    ## 1 LRAA-v0.53.0            0.222 K562      E0      
     ## 2 Oarfish_reads-v0.9.4    0.251 K562      E0      
     ## 3 Oarfish_align-v0.9.4    0.253 K562      E0      
     ## 4 Bambu-v3.12.1           0.257 K562      E0      
@@ -188,7 +188,7 @@ SIRVs_mean_rel_diff %>% head()
     ## # A tibble: 6 × 4
     ##   name                 rel_diff cell_line sirv_set
     ##   <chr>                   <dbl> <chr>     <chr>   
-    ## 1 LRAA-v0.51.0            0.345 K562      E0      
+    ## 1 LRAA-v0.53.0            0.345 K562      E0      
     ## 2 ESPRESSO-v1.6.0         0.350 K562      E0      
     ## 3 Isosceles-v0.2.0        0.360 K562      E0      
     ## 4 Oarfish_align-v0.9.4    0.375 K562      E0      
@@ -257,7 +257,7 @@ latest_programs
 
     ##  [1] "Bambu-v3.12.1"        "ESPRESSO-v1.6.0"      "FLAIR-v3.0.0"        
     ##  [4] "FLAMES-v0.1"          "IsoQuant-v3.13.0"     "IsoSeq-v4.0.0"       
-    ##  [7] "Isosceles-v0.2.0"     "LRAA-v0.51.0"         "Mandalorion-v4.5.0"  
+    ##  [7] "Isosceles-v0.2.0"     "LRAA-v0.53.0"         "Mandalorion-v4.5.0"  
     ## [10] "Oarfish_align-v0.9.4" "Oarfish_reads-v0.9.4" "StringTie-v3.0.3"    
     ## [13] "TALON-v6.0"
 
@@ -306,9 +306,9 @@ SIRVs_mean_mean_rel_diff %>% head()
     ## # Groups:   name [2]
     ##   name            sirv_set mean_mean_rel_diff
     ##   <fct>           <chr>                 <dbl>
-    ## 1 LRAA-v0.51.0    E0                    0.364
-    ## 2 LRAA-v0.51.0    E1                    0.370
-    ## 3 LRAA-v0.51.0    E2                    0.378
+    ## 1 LRAA-v0.53.0    E0                    0.364
+    ## 2 LRAA-v0.53.0    E1                    0.370
+    ## 3 LRAA-v0.53.0    E2                    0.378
     ## 4 ESPRESSO-v1.6.0 E0                    0.370
     ## 5 ESPRESSO-v1.6.0 E1                    0.380
     ## 6 ESPRESSO-v1.6.0 E2                    0.405

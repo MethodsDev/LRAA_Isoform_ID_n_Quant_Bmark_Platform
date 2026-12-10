@@ -13,7 +13,7 @@ tr <- read_tsv("out/tier_counts.tsv", show_col_types = FALSE)
 ab <- read_tsv("out/atlas_background.tsv", show_col_types = FALSE) %>% mutate(dataset = factor(dataset, ds_order))
 cc <- read_tsv("out/cap_context.tsv", show_col_types = FALSE) %>% mutate(off = off_cap / off_inf, on = on_cap / on_inf)
 exall <- read_tsv("out/examples/examples.tsv", show_col_types = FALSE, guess_max = 100)
-ex <- exall %>% filter(example != "ftd")   # the 10 examples; "ftd" is the Supp Fig's FTD example (bin/select_ftd_example.py)
+ex <- exall %>% filter(!example %in% c("ftd", "pin"))   # the 10 examples; "pin" is the Supp Fig's pinned example (bin/make_examples.py); "ftd" is the Supp Fig's FTD example (bin/select_ftd_example.py)
 fcand <- read_tsv("out/examples/ftd_example_candidates.tsv", comment = "#", show_col_types = FALSE)
 nx <- read_tsv("out/next_candidates.tsv", show_col_types = FALSE, guess_max = 100)
 up <- read_tsv("out/uniprot_lost.tsv", show_col_types = FALSE)
@@ -45,7 +45,7 @@ promoter (the soluble form), which is the best evidence that the rest of the lis
 hits are at background (`r pct(abv("PBMC", "pile-up, measurable, not capped", "obs"))` vs `r pct(abv("PBMC", "pile-up, measurable, not capped", "bg"))` in PBMC, `r pct(abv("ALS", "pile-up, measurable, not capped", "obs"))` vs `r pct(abv("ALS", "pile-up, measurable, not capped", "bg"))` in ALS), against
 `r pct(abv("PBMC", "pile-up, capped", "obs"))` and `r pct(abv("ALS", "pile-up, capped", "obs"))` at capped ones.
 
-The paper's Supp Fig draws COMT, CORO1B and RECQL4 (chosen by the user) and an FTD example chosen by rule
+The paper's Supp Fig draws COMT, CORO1B, CFD (in UHRR; chosen by the user 2026-12-07, replacing RECQL4) and an FTD example chosen by rule
 ("The FTD example of the Supp Fig" below); choosing a figure gene is the user's decision. `candidates.tsv` has every pair.
 
 ## Definitions
@@ -253,6 +253,16 @@ plot_example <- function(id) {
 
 ```{r examples, results = "asis", fig.width = 11, fig.height = 7}
 for (id in ex$example) { e <- ex %>% filter(example == id); cat(sprintf("\n\n### %s\n\n", e$gene)); print(plot_example(id)); cat("\n\n") }
+```
+
+## The pinned example of the Supp Fig
+
+`r exall$gene[exall$example == "pin"]`, drawn from `r exall$dataset[exall$example == "pin"]`: `r exall$n_site[exall$example == "pin"]` reads at the site, `r round(100 * exall$cap_frac[exall$example == "pin"])`% capped,
+`r exall$aa_total[exall$example == "pin"]` -> `r exall$aa_remaining[exall$example == "pin"]` aa. UniProt features lost: `r up$lost_features[up$gene == exall$gene[exall$example == "pin"]][1]`. It passes the same rule as the 10 examples
+but ranks below them; it is pinned in `bin/make_examples.py`.
+
+```{r pinexample, fig.width = 11, fig.height = 7}
+plot_example("pin")
 ```
 
 ## The FTD example of the Supp Fig

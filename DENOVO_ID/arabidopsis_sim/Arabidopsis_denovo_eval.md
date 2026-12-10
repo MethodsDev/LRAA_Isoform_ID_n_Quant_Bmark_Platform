@@ -54,13 +54,13 @@ df$data_name = str_replace(df$data_name, "arabidopsis_isoseqsim_", "")
 df %>% head()
 ```
 
-    ##         Program   Metric      Value data_name
-    ## 1  LRAA-v0.51.0 knownTPR 0.93945367      e000
-    ## 2  LRAA-v0.51.0 novelFDR 0.00648124      e000
-    ## 3  LRAA-v0.51.0       F1 0.96573011      e000
-    ## 4 Bambu-v3.12.1 knownTPR 0.81060023      e000
-    ## 5 Bambu-v3.12.1 novelFDR 0.04388100      e000
-    ## 6 Bambu-v3.12.1       F1 0.87736667      e000
+    ##         Program   Metric       Value data_name
+    ## 1  LRAA-v0.53.0 knownTPR 0.943949986      e000
+    ## 2  LRAA-v0.53.0 novelFDR 0.006514975      e000
+    ## 3  LRAA-v0.53.0       F1 0.968084266      e000
+    ## 4 Bambu-v3.12.1 knownTPR 0.810600228      e000
+    ## 5 Bambu-v3.12.1 novelFDR 0.043880998      e000
+    ## 6 Bambu-v3.12.1       F1 0.877366667      e000
 
 ``` r
 df = df %>% spread(key=Metric, value=Value) 
@@ -337,9 +337,9 @@ latest_programs = get_latest_programs(df)
 latest_programs
 ```
 
-    ## [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "IsoQuant-v3.13.0"  
-    ## [4] "IsoSeq-v4.0.0"      "LRAA-v0.51.0"       "Mandalorion-v4.5.0"
-    ## [7] "StringTie-v3.0.3"
+    ## [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "FLAIR-v3.0.0"      
+    ## [4] "IsoQuant-v3.13.0"   "IsoSeq-v4.0.0"      "LRAA-v0.53.0"      
+    ## [7] "Mandalorion-v4.5.0" "StringTie-v3.0.3"
 
 ``` r
 latest_program_df = df %>%

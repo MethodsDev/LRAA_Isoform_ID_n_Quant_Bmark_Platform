@@ -13,12 +13,12 @@ df %>% head()
 ```
 
     ##                          data_name       Program   Metric     Value
-    ## 1 ont_merged_annot_compat_1isoform  LRAA-v0.51.0 knownTPR 0.9644634
-    ## 2 ont_merged_annot_compat_1isoform  LRAA-v0.51.0 novelTPR 0.8160123
-    ## 3 ont_merged_annot_compat_1isoform  LRAA-v0.51.0 novelFDR 0.1410049
-    ## 4 ont_merged_annot_compat_1isoform  LRAA-v0.51.0       F1 0.8369522
-    ## 5 ont_merged_annot_compat_1isoform Bambu-v3.12.1 knownTPR 0.9978678
-    ## 6 ont_merged_annot_compat_1isoform Bambu-v3.12.1 novelTPR 0.1070054
+    ## 1 ont_merged_annot_compat_1isoform  LRAA-v0.53.0 knownTPR 0.9651741
+    ## 2 ont_merged_annot_compat_1isoform  LRAA-v0.53.0 novelTPR 0.8298691
+    ## 3 ont_merged_annot_compat_1isoform  LRAA-v0.53.0 novelFDR 0.1382894
+    ## 4 ont_merged_annot_compat_1isoform  LRAA-v0.53.0       F1 0.8454902
+    ## 5 ont_merged_annot_compat_1isoform Bambu-v3.12.1 knownTPR 0.9879176
+    ## 6 ont_merged_annot_compat_1isoform Bambu-v3.12.1 novelTPR 0.4703618
 
 ``` r
 df = df %>% filter(Metric != "knownTPR")
@@ -98,7 +98,7 @@ latest_programs
 
     ##  [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "FLAIR-v3.0.0"      
     ##  [4] "FLAMES-v0.1"        "IsoQuant-v3.13.0"   "IsoSeq-v4.0.0"     
-    ##  [7] "LRAA-v0.51.0"       "Mandalorion-v4.5.0" "StringTie-v3.0.3"  
+    ##  [7] "LRAA-v0.53.0"       "Mandalorion-v4.5.0" "StringTie-v3.0.3"  
     ## [10] "TALON-v6.0"         "Isosceles"
 
 ``` r

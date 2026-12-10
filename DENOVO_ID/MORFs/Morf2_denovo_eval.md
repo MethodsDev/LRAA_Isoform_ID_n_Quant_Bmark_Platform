@@ -13,9 +13,9 @@ df %>% head()
 ```
 
     ##         Program   Metric     Value                        data_name
-    ## 1  LRAA-v0.51.0 knownTPR 0.7823356 ont_merged_annot_compat_1isoform
-    ## 2  LRAA-v0.51.0 novelFDR 0.1569096 ont_merged_annot_compat_1isoform
-    ## 3  LRAA-v0.51.0       F1 0.8115775 ont_merged_annot_compat_1isoform
+    ## 1  LRAA-v0.53.0 knownTPR 0.7941611 ont_merged_annot_compat_1isoform
+    ## 2  LRAA-v0.53.0 novelFDR 0.1546027 ont_merged_annot_compat_1isoform
+    ## 3  LRAA-v0.53.0       F1 0.8189787 ont_merged_annot_compat_1isoform
     ## 4 Bambu-v3.12.1 knownTPR 0.6999261 ont_merged_annot_compat_1isoform
     ## 5 Bambu-v3.12.1 novelFDR 0.4163328 ont_merged_annot_compat_1isoform
     ## 6 Bambu-v3.12.1       F1 0.6365317 ont_merged_annot_compat_1isoform
@@ -91,9 +91,9 @@ latest_programs = get_latest_programs(df)
 latest_programs
 ```
 
-    ## [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "IsoQuant-v3.13.0"  
-    ## [4] "IsoSeq-v4.0.0"      "LRAA-v0.51.0"       "Mandalorion-v4.5.0"
-    ## [7] "StringTie-v3.0.3"
+    ## [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "FLAIR-v3.0.0"      
+    ## [4] "IsoQuant-v3.13.0"   "IsoSeq-v4.0.0"      "LRAA-v0.53.0"      
+    ## [7] "Mandalorion-v4.5.0" "StringTie-v3.0.3"
 
 ``` r
 pacbio_only_df =  df %>% filter(grepl("pacbio", data_name)) 

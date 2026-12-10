@@ -4,19 +4,20 @@
 # (a) strict ISM TSSs with a capped read pile-up, by further evidence tier, per library;
 # (b) CAGE peaks within 10 nt of capped and uncapped read pile-ups, against random positions in the same exon;
 # (c) each tool's own strict ISM isoforms (bulk libraries): fragment-like share of judged starts, supported TSSs;
-# (d-g) COMT (known internal promoter), the FTD example, CORO1B and RECQL4: L and S models with both CDSs (blue; GENCODE,
+# (d-g) COMT (known internal promoter), the FTD example, CORO1B and CFD: L and S models with both CDSs (blue; GENCODE,
 # or pyTD's ORF for L and its in-frame part from S's ATG), a sample of the reads compatible with L or S (2026-11-07: the
 # read's intron chain is a run of the model's introns and its ends lie in the matching exons), and below, aligned to the
 # same compressed x-axis, the 5' ends of those reads over the locus; reads coloured by where they start (L's TSS, the S
 # site, elsewhere), both TSSs marked. The title gives the share of S-site reads with the cap signature.
 # The FTD example is select_ftd_example.py's rank 1 (rule in out/examples/ftd_example_candidates.tsv; user, 2026-11-04,
-# replaces MBP; rule 4 added 2026-11-08, EPB41L3 replaces BTBD8); it is example "ftd" in examples.tsv. COMT, CORO1B and RECQL4 are pinned by gene.
+# replaces MBP; rule 4 added 2026-11-08, EPB41L3 replaces BTBD8); it is example "ftd" in examples.tsv. COMT and CORO1B are taken by gene;
+# CFD (UHRR) is example "pin", set in make_examples.py (user, 2026-12-07; replaces RECQL4).
 #
 # (c) replaced 2026-11-10 (user): the pooled-target recall (tool_recall.tsv) was mostly IsoSeq's own fragments; each tool is
 # now judged on its own ISM isoforms (tool_own_ism.py).
 #
 # Inputs: __Benchmark_extras/ISM_internal_TSS/out/ (tier_counts_dataset.tsv, atlas_background.tsv,
-# tool_own_ism.pooled.tsv, examples/). COMT, CORO1B, RECQL4 chosen by gene (user, 2026-10-31) from that study's selection.
+# tool_own_ism.pooled.tsv, examples/). COMT and CORO1B come from that study's 10 best examples.
 # Isoforms carry -L / -S labels; nothing here uses LRAA model IDs.
 #
 # Writes SuppFig_ISM_internal_TSS.pdf at the manuscript text width, fonts embedded, and
@@ -32,7 +33,7 @@ source("../../LRAA_paper-PBMCs_study/__Paper_Figures/paper_fig_style.R")
 IN = "out"
 DS = c("PBMC", "ALS", "BT474", "K562", "HG002", "UHRR")
 DS_LABEL = c(PBMC = "PBMC", ALS = "FTD", BT474 = "BT474", K562 = "K562", HG002 = "HG002", UHRR = "UHRR")
-GENES = c("COMT", "CORO1B", "RECQL4")   # + the FTD example (example id "ftd")
+GENES = c("COMT", "CORO1B")   # + the pinned example (id "pin", CFD) and the FTD example (id "ftd")
 TOOLS = c("LRAA", "IsoQuant", "StringTie", "Bambu", "ESPRESSO", "IsoSeq", "Mandalorion")
 WIDTH_IN = 6.5
 HEIGHT_IN = 8.6
@@ -88,7 +89,7 @@ pc = ggplot(ti, aes(tool, pct_supported_of_judged)) +
 
 # ---- (d-g) examples
 ex_all = read_tsv(file.path(IN, "examples/examples.tsv"), show_col_types = FALSE, guess_max = 100)
-ex = bind_rows(ex_all %>% filter(example != "ftd", gene %in% GENES), ex_all %>% filter(example == "ftd"))
+ex = bind_rows(ex_all %>% filter(!example %in% c("ftd", "pin"), gene %in% GENES), ex_all %>% filter(example == "pin"), ex_all %>% filter(example == "ftd"))
 FTD_GENE = ex$gene[ex$example == "ftd"]
 fc = read_tsv(file.path(IN, "examples/ftd_example_candidates.tsv"), comment = "#", show_col_types = FALSE) %>% filter(passes) %>% slice(1)
 fit_stats = list()
@@ -205,7 +206,7 @@ legend_src = ggplot(tibble(x = 1, y = 1, class = factor(names(READ_COLS), names(
 top = wrap_elements(pa)
 mid = wrap_elements(pb) + wrap_elements(pc) + plot_layout(widths = c(1.3, 1))
 exid = function(g) ex$example[ex$gene == g & ex$example != "ftd"][1]
-genes = wrap_elements(gene_panel(exid("COMT"), "d")) + wrap_elements(gene_panel("ftd", "e")) + wrap_elements(gene_panel(exid("CORO1B"), "f")) + wrap_elements(gene_panel(exid("RECQL4"), "g")) + plot_layout(ncol = 2)
+genes = wrap_elements(gene_panel(exid("COMT"), "d")) + wrap_elements(gene_panel("ftd", "e")) + wrap_elements(gene_panel(exid("CORO1B"), "f")) + wrap_elements(gene_panel("pin", "g")) + plot_layout(ncol = 2)
 legend = wrap_elements(ggpubr_free_legend(legend_src))
 fig = wrap_plots(list(top, mid, genes, legend), ncol = 1, heights = c(1.1, 1.6, 4.3, 0.12)) & theme(plot.margin = margin(1, 1, 1, 1, "mm"), plot.tag = element_text(size = 8, face = "bold"))
 ggsave("SuppFig_ISM_internal_TSS.pdf", fig, width = WIDTH_IN, height = HEIGHT_IN, device = grDevices::pdf, useDingbats = FALSE)

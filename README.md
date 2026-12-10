@@ -11,7 +11,7 @@ for the three benchmark regimes:
 It also holds the paper's supplementary analyses and tables (`supp_analyses/`, `supp_tables/`), the
 notebooks that generated the SIRV, MORF and cell-line data (`data_generation/`), and the two single-cell
 studies as submodules (`LRAA_paper-PBMCs_study/`, `LRAA_paper-FTD_study/`). All LRAA results are from release
-**v0.51.0** (tag `LRAA_v0.51.0`); in the benchmarks LRAA is the registry entry `LRAA-v0.51.0`.
+**v0.53.0** (tag `LRAA_v0.53.0`); in the benchmarks LRAA is the registry entry `LRAA-v0.53.0`.
 
 External inputs and intermediate benchmark outputs are intentionally not tracked here.
 Reference inputs and deposited comparator predictions are published in
@@ -163,28 +163,30 @@ Tables 3-4 (benchmark accuracy values, sequencing libraries) are provided as bui
 |---|---|---|---|
 | Supplementary Figure 6 | a-d | image (rebuilt here) | `supp_analyses/categories/SuppFig_categories.pdf` |
 | Supplementary Figure 6 | a-d | generator | `supp_analyses/categories/SuppFig_categories.R` |
-| Supplementary Figure 7 | all | image (rebuilt here) | `supp_analyses/proteoforms/SuppFig_proteoforms_PBMC.pdf` |
-| Supplementary Figure 7 | all | generator (filtered) | `supp_analyses/proteoforms/LRAA_proteoform_analysis_PBMC_ALS_20260528.ipynb` |
-| Supplementary Figure 7 | all | generator | `supp_analyses/proteoforms/orf_settings.conf` |
-| Supplementary Figure 8 | all | image (rebuilt here) | `supp_analyses/proteoforms/SuppFig_proteoforms_FTD.pdf` |
+| Supplementary Figure 7 | a-c | image (rebuilt here) | `supp_analyses/site_atlas/SuppFig_site_atlas.pdf`<br>`supp_analyses/site_atlas/SuppFig_site_atlas.values.tsv` |
+| Supplementary Figure 7 | a-c | generator | `supp_analyses/site_atlas/SuppFig_site_atlas.R` |
+| Supplementary Figure 8 | all | image (rebuilt here) | `supp_analyses/proteoforms/SuppFig_proteoforms_PBMC.pdf` |
 | Supplementary Figure 8 | all | generator (filtered) | `supp_analyses/proteoforms/LRAA_proteoform_analysis_PBMC_ALS_20260528.ipynb` |
 | Supplementary Figure 8 | all | generator | `supp_analyses/proteoforms/orf_settings.conf` |
-| Supplementary Figure 9 | a-c | image (rebuilt here) | `supp_analyses/site_atlas/SuppFig_site_atlas.pdf`<br>`supp_analyses/site_atlas/SuppFig_site_atlas.values.tsv` |
-| Supplementary Figure 9 | a-c | generator | `supp_analyses/site_atlas/SuppFig_site_atlas.R` |
-| Supplementary Figure 10 | a,c | report (rebuilt here) | `supp_analyses/tss_5prime/truncation_check/tss_truncation_check.md`<br>+ 5 knitr figure files |
-| Supplementary Figure 10 | a,c | generator | `supp_analyses/tss_5prime/truncation_check/Makefile`<br>`supp_analyses/tss_5prime/truncation_check/control_gene_tss_reach.py`<br>`supp_analyses/tss_5prime/truncation_check/tss_truncation_check.Rmd` |
-| Supplementary Figure 10 | a-e | image (rebuilt here) | `supp_analyses/tss_5prime/SuppFig_TSS_5prime.pdf`<br>`supp_analyses/tss_5prime/SuppFig_TSS_5prime.values.tsv` |
-| Supplementary Figure 10 | a-e | generator | `supp_analyses/tss_5prime/SuppFig_TSS_5prime.R` |
-| Supplementary Figure 10 | b,d,e | report (rebuilt here) | `supp_analyses/tss_5prime/completeness/cap_calibration/cap_calibration.md`<br>`supp_analyses/tss_5prime/completeness/tss_5prime_completeness.md`<br>+ 14 knitr figure files |
-| Supplementary Figure 10 | b,d,e | generator | `supp_analyses/tss_5prime/completeness/` (15 files) |
+| Supplementary Figure 9 | a,c | report (rebuilt here) | `supp_analyses/tss_5prime/truncation_check/tss_truncation_check.md`<br>+ 5 knitr figure files |
+| Supplementary Figure 9 | a,c | generator | `supp_analyses/tss_5prime/truncation_check/Makefile`<br>`supp_analyses/tss_5prime/truncation_check/control_gene_tss_reach.py`<br>`supp_analyses/tss_5prime/truncation_check/tss_truncation_check.Rmd` |
+| Supplementary Figure 9 | a-e | image (rebuilt here) | `supp_analyses/tss_5prime/SuppFig_TSS_5prime.pdf`<br>`supp_analyses/tss_5prime/SuppFig_TSS_5prime.values.tsv` |
+| Supplementary Figure 9 | a-e | generator | `supp_analyses/tss_5prime/SuppFig_TSS_5prime.R` |
+| Supplementary Figure 9 | b,d,e | report (rebuilt here) | `supp_analyses/tss_5prime/completeness/cap_calibration/cap_calibration.md`<br>`supp_analyses/tss_5prime/completeness/tss_5prime_completeness.md`<br>+ 14 knitr figure files |
+| Supplementary Figure 9 | b,d,e | generator | `supp_analyses/tss_5prime/completeness/` (15 files) |
+| Supplementary Figure 10 | all | image (rebuilt here) | `supp_analyses/proteoforms/SuppFig_proteoforms_FTD.pdf` |
+| Supplementary Figure 10 | all | generator (filtered) | `supp_analyses/proteoforms/LRAA_proteoform_analysis_PBMC_ALS_20260528.ipynb` |
+| Supplementary Figure 10 | all | generator | `supp_analyses/proteoforms/orf_settings.conf` |
 | Supplementary Figure 11 | a-g | image (rebuilt here) | `supp_analyses/ism_internal_tss/SuppFig_ISM_internal_TSS.pdf`<br>`supp_analyses/ism_internal_tss/SuppFig_ISM_internal_TSS.values.tsv` |
 | Supplementary Figure 11 | a-g | generator | `supp_analyses/ism_internal_tss/SuppFig_ISM_internal_TSS.R` |
-| Supplementary Figure 11 | - | report (rebuilt here) | `supp_analyses/ism_internal_tss/ISM_internal_TSS.md`<br>+ 18 knitr figure files |
-| Supplementary Figure 11 | - | generator | `supp_analyses/ism_internal_tss/` (22 files) |
+| Supplementary Figure 11 | - | report (rebuilt here) | `supp_analyses/ism_internal_tss/ISM_internal_TSS.md`<br>+ 19 knitr figure files |
+| Supplementary Figure 11 | - | generator | `supp_analyses/ism_internal_tss/` (23 files) |
+| Supplementary Figure 12 | all | image (rebuilt here) | `supp_analyses/read_assignment/SuppFig_read_assignment.pdf` |
+| Supplementary Figure 12 | all | generator | `supp_analyses/read_assignment/SuppFig_read_assignment.py` |
 | Supplementary Table 1 | - | generator | `supp_tables/make_dexseq_supp_table.py` |
 | Supplementary Table 1 | - | table (rebuilt here) | `supp_tables/SuppTable1_differential_usage.xlsx`<br>`supp_tables/differential_usage_all_events.zip` |
-| Supplementary Table 2 | - | report (rebuilt here) | `supp_analyses/ism_internal_tss/ISM_internal_TSS.md`<br>+ 18 knitr figure files |
-| Supplementary Table 2 | - | generator | `supp_analyses/ism_internal_tss/` (22 files) |
+| Supplementary Table 2 | - | report (rebuilt here) | `supp_analyses/ism_internal_tss/ISM_internal_TSS.md`<br>+ 19 knitr figure files |
+| Supplementary Table 2 | - | generator | `supp_analyses/ism_internal_tss/` (23 files) |
 | Supplementary Table 2 | - | generator | `supp_tables/make_ISM_supp_table.py` |
 | Supplementary Table 2 | - | table (rebuilt here) | `supp_tables/SuppTable2_ISM_internal_TSS.tsv`<br>`supp_tables/SuppTable2_ISM_internal_TSS.xlsx` |
 | Supplementary Table 3 | - | table | `supp_tables/SuppTable3_benchmark_metrics.xlsx` |
@@ -194,9 +196,11 @@ Cross-dataset Zenodo bundle:
 
 | Bundle | Used by | Contents | Files |
 |---|---|---|---|
-| cross | Supplementary Figure 10 | tss5prime_completeness_data | `supp_analyses/tss_5prime/completeness/` (79 files) |
-| cross | Supplementary Figure 10 | tss_truncation_lengths | `supp_analyses/tss_5prime/truncation_check/ALS.lengths.tsv.gz`<br>`supp_analyses/tss_5prime/truncation_check/PBMC.lengths.tsv.gz` |
-| cross | Supplementary Figure 10 | tss_truncation_reads | `supp_analyses/tss_5prime/truncation_check/ALS.reads.tsv.gz`<br>`supp_analyses/tss_5prime/truncation_check/PBMC.reads.tsv.gz`<br>`supp_analyses/tss_5prime/truncation_check/control_genes.anchoring.tsv`<br>`supp_analyses/tss_5prime/truncation_check/control_genes.reads.tsv.gz`<br>`supp_analyses/tss_5prime/truncation_check/control_genes.sites.tsv` |
-| cross | Supplementary Figure 11, Supplementary Table 2 | ism_data | `supp_analyses/ism_internal_tss/out/` (21 files) |
+| benchmark | Figure 2, Figure 3, Supplementary Figure 2, Supplementary Figure 3, Supplementary Figure 4 | bmark_deposit | `DENOVO_ID/` (1924 files)<br>`QUANT_ONLY/` (1334 files)<br>`REF_Guided/` (2309 files) |
+| cross | Supplementary Figure 9 | tss5prime_completeness_data | `supp_analyses/tss_5prime/completeness/` (79 files) |
+| cross | Supplementary Figure 9 | tss_truncation_lengths | `supp_analyses/tss_5prime/truncation_check/ALS.lengths.tsv.gz`<br>`supp_analyses/tss_5prime/truncation_check/PBMC.lengths.tsv.gz` |
+| cross | Supplementary Figure 9 | tss_truncation_reads | `supp_analyses/tss_5prime/truncation_check/ALS.reads.tsv.gz`<br>`supp_analyses/tss_5prime/truncation_check/PBMC.reads.tsv.gz`<br>`supp_analyses/tss_5prime/truncation_check/control_genes.anchoring.tsv`<br>`supp_analyses/tss_5prime/truncation_check/control_genes.reads.tsv.gz`<br>`supp_analyses/tss_5prime/truncation_check/control_genes.sites.tsv` |
+| cross | Supplementary Figure 11, Supplementary Table 2 | ism_data | `supp_analyses/ism_internal_tss/out/` (22 files) |
 | cross | Supplementary Figure 11 | ism_example_reads | `supp_analyses/ism_internal_tss/out/examples/reads.tsv.gz` |
-| cross | Supplementary Figure 7, Supplementary Figure 8 | sfig_proteoforms_orfs | `supp_analyses/proteoforms/orfs/FTD/LP00714.refGuided.scg.cdna.fasta.transdecoder.genome.gff3`<br>`supp_analyses/proteoforms/orfs/FTD/LP00714.refGuided.scg.cdna.fasta.transdecoder.pep`<br>`supp_analyses/proteoforms/orfs/FTD/ORFS_VERSION.txt`<br>`supp_analyses/proteoforms/orfs/PBMC/ORFS_VERSION.txt`<br>`supp_analyses/proteoforms/orfs/PBMC/PBMCs_pbio.LRAA.refGuided.scg.cdna.fasta.transdecoder.genome.gff3`<br>`supp_analyses/proteoforms/orfs/PBMC/PBMCs_pbio.LRAA.refGuided.scg.cdna.fasta.transdecoder.pep` |
+| cross | Supplementary Figure 8, Supplementary Figure 10 | sfig_proteoforms_orfs | `supp_analyses/proteoforms/orfs/FTD/LP00714.refGuided.scg.cdna.fasta.transdecoder.genome.gff3`<br>`supp_analyses/proteoforms/orfs/FTD/LP00714.refGuided.scg.cdna.fasta.transdecoder.pep`<br>`supp_analyses/proteoforms/orfs/PBMC/PBMCs_pbio.LRAA.refGuided.scg.cdna.fasta.transdecoder.genome.gff3`<br>`supp_analyses/proteoforms/orfs/PBMC/PBMCs_pbio.LRAA.refGuided.scg.cdna.fasta.transdecoder.pep` |
+| cross | Supplementary Figure 8, Supplementary Figure 10 | sfig_proteoforms_orfs_version | `supp_analyses/proteoforms/orfs/FTD/ORFS_VERSION.txt`<br>`supp_analyses/proteoforms/orfs/PBMC/ORFS_VERSION.txt` |

@@ -13,7 +13,7 @@ tables:
 	cd bin && $(RUN) python3 assemble.py ../out/stage1.tsv $(DS) && $(RUN) python3 run_orfs.py ../out/stage1.tsv
 	cd bin && for d in $(DS); do $(RUN) python3 protein.py $$d ../out/scored/$$d.pairs.tsv.gz ../out/orf/orfs.tsv; done
 	cd bin && $(RUN) python3 assemble.py ../out/candidates.full.tsv $(DS) && gzip -f ../out/candidates.full.tsv
-	cd bin && $(RUN) python3 summarize.py ../out/candidates.full.tsv.gz && $(RUN) python3 select_ftd_example.py ../out/candidates.full.tsv.gz && $(RUN) python3 make_examples.py ../out/candidates.full.tsv.gz && python3 uniprot_features.py
+	cd bin && $(RUN) python3 summarize.py ../out/candidates.full.tsv.gz && python3 cap_class_counts.py ../candidates.tsv > ../out/strict_ISM_cap_class.tsv && $(RUN) python3 select_ftd_example.py ../out/candidates.full.tsv.gz && $(RUN) python3 make_examples.py ../out/candidates.full.tsv.gz && python3 uniprot_features.py
 	rm -f out/stage1.tsv
 report:
 	rm -rf ISM_internal_TSS_files

@@ -38,7 +38,12 @@ clean:
 summarize: $(DIRS)
 	find ./ | grep known_and_novel_TPR_FDR_F1.tsv  > refguided_accuracy_summary.files.list
 	../../benchmarking/misc/aggregate_result_tables.py refguided_accuracy_summary.files.list > refguided_accuracy_summary.tsv
+	# scored against every expressed reference chain (main tables: GENCODE basic chains only)
+	find ./ | grep known_and_novel_TPR_FDR_F1.all_chains.tsv > refguided_accuracy_summary.all_chains.files.list
+	../../benchmarking/misc/aggregate_result_tables.py refguided_accuracy_summary.all_chains.files.list > refguided_accuracy_summary.all_chains.tsv
 	# expressed-level accuracy: scored over every proxy-expressed reference chain
 	# (provided + held-out). Shares its universe with the de novo regime.
 	find ./ | grep full_transcriptome_TPR_FDR_F1.tsv > refguided_expressed_accuracy_summary.files.list
 	../../benchmarking/misc/aggregate_result_tables.py refguided_expressed_accuracy_summary.files.list > refguided_expressed_accuracy_summary.tsv
+	find ./ | grep full_transcriptome_TPR_FDR_F1.all_chains.tsv > refguided_expressed_accuracy_summary.all_chains.files.list
+	../../benchmarking/misc/aggregate_result_tables.py refguided_expressed_accuracy_summary.all_chains.files.list > refguided_expressed_accuracy_summary.all_chains.tsv

@@ -18,9 +18,9 @@ df %>% head()
     ## # A tibble: 6 × 5
     ##   Program       Metric    Value cell_line sirv_set
     ##   <chr>         <chr>     <dbl> <chr>     <chr>   
-    ## 1 LRAA-v0.51.0  knownTPR 0.983  K562      E0      
-    ## 2 LRAA-v0.51.0  novelFDR 0.0635 K562      E0      
-    ## 3 LRAA-v0.51.0  F1       0.959  K562      E0      
+    ## 1 LRAA-v0.53.0  knownTPR 0.983  K562      E0      
+    ## 2 LRAA-v0.53.0  novelFDR 0.0923 K562      E0      
+    ## 3 LRAA-v0.53.0  F1       0.944  K562      E0      
     ## 4 Bambu-v3.12.1 knownTPR 0.683  K562      E0      
     ## 5 Bambu-v3.12.1 novelFDR 0.109  K562      E0      
     ## 6 Bambu-v3.12.1 F1       0.774  K562      E0
@@ -340,9 +340,9 @@ latest_programs = get_latest_programs(df)
 latest_programs
 ```
 
-    ## [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "IsoQuant-v3.13.0"  
-    ## [4] "IsoSeq-v4.0.0"      "LRAA-v0.51.0"       "Mandalorion-v4.5.0"
-    ## [7] "StringTie-v3.0.3"
+    ## [1] "Bambu-v3.12.1"      "ESPRESSO-v1.6.0"    "FLAIR-v3.0.0"      
+    ## [4] "IsoQuant-v3.13.0"   "IsoSeq-v4.0.0"      "LRAA-v0.53.0"      
+    ## [7] "Mandalorion-v4.5.0" "StringTie-v3.0.3"
 
 ``` r
 latest_program_df = df %>%

@@ -19,7 +19,7 @@ each read's 5' clip, and whether LRAA strips it as untemplated G's, from `Pretty
 - the site-usage site table (`<prefix>.sites.tsv`);
 - the high-confidence site-level TSS events with their CAGE comparison
   (`<prefix>.TSS_events_vs_CAGE.events.tsv`);
-- CTAT GENCODE v22 `ref_annot.gtf` and genome;
+- GENCODE v47 annotation (`human.refdata-gex-GRCh38-GENCODE47.gtf`, as for the LRAA runs; v22 before 2026-12-07) and the CTAT GRCh38 genome;
 - the PBMC rDNA mask (same genome for both datasets);
 - FANTOM5 CAGE peaks, from PBMC `__Site_Usage_Analysis/ext/`.
 

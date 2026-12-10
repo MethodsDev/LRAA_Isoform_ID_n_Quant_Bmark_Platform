@@ -24,6 +24,9 @@ clean:
 summarize:
 	find ./ | grep full_transcriptome_TPR_FDR_F1.tsv > denovo_ID_summary.files.list
 	../../benchmarking/misc/aggregate_result_tables.py denovo_ID_summary.files.list > all.Denovo_ID_summary.tsv
+	# scored against every expressed reference chain (main tables: GENCODE basic chains only)
+	find ./ | grep full_transcriptome_TPR_FDR_F1.all_chains.tsv > denovo_ID_summary.all_chains.files.list
+	../../benchmarking/misc/aggregate_result_tables.py denovo_ID_summary.all_chains.files.list > all.Denovo_ID_summary.all_chains.tsv
 
 # Report failures at the end (no bmark.ok = failure)
 .PHONY: report
