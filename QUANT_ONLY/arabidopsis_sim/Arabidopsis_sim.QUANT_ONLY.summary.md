@@ -20,7 +20,7 @@ arabidopsis_pearson_cor_df %>% head()
     ## 3 Oarfish_align-v0.9.4 0.9929663      e000
     ## 4 Oarfish_reads-v0.9.4 0.9906971      e000
     ## 5        Bambu-v3.12.1 0.9889260      e000
-    ## 6     StringTie-v3.0.3 0.9867368      e000
+    ## 6     Isosceles-v0.2.0 0.9881542      e000
 
 ``` r
 # rank according to mean cor val
@@ -56,7 +56,7 @@ arabidopsis_spearman_cor_df %>% head()
     ## 3 Oarfish_align-v0.9.4 0.9892652      e000
     ## 4 Oarfish_reads-v0.9.4 0.9870814      e000
     ## 5        Bambu-v3.12.1 0.9870600      e000
-    ## 6     StringTie-v3.0.3 0.9830154      e000
+    ## 6     Isosceles-v0.2.0 0.9851546      e000
 
 ``` r
 # rank according to mean cor val
@@ -93,7 +93,7 @@ arabidopsis_median_rel_diff %>% head()
     ## 3        Bambu-v3.12.1 5.749195e-03      e000
     ## 4         LRAA-v0.53.0 5.979247e-03      e000
     ## 5 Oarfish_reads-v0.9.4 8.986024e-03      e000
-    ## 6     Isosceles-v0.2.0 1.430838e-02      e000
+    ## 6     Isosceles-v0.2.0 1.330283e-02      e000
 
 ``` r
 # rank according to median relative difference
@@ -524,14 +524,14 @@ arabidopsis_oarfish_metrics_df %>% head()
     ## 3 Oarfish_align-v0.9.4       khaki 0.9892652     0.9929663 0.9929506 0.9747859
     ## 4 Oarfish_reads-v0.9.4   peachpuff 0.9870814     0.9906971 0.9906805 0.9724081
     ## 5        Bambu-v3.12.1 forestgreen 0.9870600     0.9889260 0.9889156 0.9768474
-    ## 6     StringTie-v3.0.3  aquamarine 0.9830154     0.9867368 0.9867256 0.9628975
+    ## 6     Isosceles-v0.2.0         red 0.9851546     0.9881542 0.9881282 0.9646125
     ##        rmse nrmse_mean_truth        mard    pr_auc average_precision n_scored
     ## 1  2.647368       0.09995666 0.002849092 0.9996189         0.9995991    37757
     ## 2  9.993786       0.37733537 0.017216166 0.9992753         0.9991968    37757
     ## 3  5.976239       0.22564487 0.022313595 0.9991001         0.9984278    37757
     ## 4 25.615135       0.96715065 0.027335995 0.9990049         0.9982316    37757
     ## 5 34.247963       1.29310035 0.021199579 0.9977986         0.9974768    37757
-    ## 6 17.784933       0.67150572 0.041812103 0.9977973         0.9971284    37757
+    ## 6 18.544331       0.70017831 0.049424957 0.9972604         0.9971615    37757
     ##   n_truth_expressed n_truth_unexpressed data_name
     ## 1             32471                5286      e000
     ## 2             32471                5286      e000
