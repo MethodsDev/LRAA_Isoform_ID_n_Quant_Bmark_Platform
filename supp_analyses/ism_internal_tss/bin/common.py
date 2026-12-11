@@ -1,7 +1,12 @@
 """Dataset table and shared helpers for the ISM internal-TSS study. All paths relative to the repo root."""
 import os, re, gzip, hashlib, collections
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-LRAA_HOME = os.path.join(REPO, "__LRAA_local_runs/v051_work/LRAA_v051")  # LRAA v0.51.0 code (de5e127b, detached worktree): read rules, ORF wrapper
+# The LRAA version is set in ONE place: env LRAA_VER, else the file LRAA_VERSION next to the Makefile (e.g. v0.53.0).
+# LRAA_HOME: that release's code (read rules, cap rule) as a detached worktree of tag LRAA_<VER> (env LRAA_HOME overrides).
+# TOOL: the bulk benchmark GTF label, LRAA-<VER>-<sha>, found by glob in the CellLines processed_prog_results dirs.
+import glob
+LRAA_VER = os.environ.get("LRAA_VER") or open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "LRAA_VERSION")).read().split()[0]
+LRAA_HOME = os.environ.get("LRAA_HOME") or os.path.join(REPO, "__LRAA_local_runs/lraa_releases", f"LRAA_{LRAA_VER}")
 CTAT = os.path.expanduser("~/CTAT_GENOME_LIBS/GRCh38_gencode_v22_CTAT_lib_Mar012021.plug-n-play")
 SC_GENOME = f"{CTAT}/ctat_genome_lib_build_dir/ref_genome.fa"
 GENCODE47 = f"{CTAT}/GTEx_genome_resources/human.refdata-gex-GRCh38-GENCODE47.gtf"
@@ -12,7 +17,20 @@ CAGE, REFTSS = f"{EA}/cage.interval.bed", f"{EA}/reftss.interval.bed"
 P = f"{REPO}/PBMCs_kinnex/LRAA_PBMCs_eval"
 A = f"{REPO}/ALS_LP00714/ALS_LRAA_eval"
 BI = f"{REPO}/__LRAA_local_runs/bmark_v0.35.0_big/inputs"
-TOOL = "LRAA-v0.51.0-de5e127"
+def bulk_tool_label(ver):
+    """The one LRAA-<ver>-<sha> GTF label shared by all bulk CellLines runs (de novo and ref-guided); error if missing or ambiguous."""
+    labels = {}
+    # LRAA-<ver>-<sha>.gtf here; LRAA-<ver>.gtf in the public repo, which drops the build hash
+    hits = glob.glob(f"{REPO}/*/CellLines/CL_*_E0_human/processed_prog_results/LRAA-{ver}-*.gtf")
+    for g in hits or glob.glob(f"{REPO}/*/CellLines/CL_*_E0_human/processed_prog_results/LRAA-{ver}.gtf"):
+        if "/DENOVO_ID/" in g or "/REF_Guided/" in g:
+            labels.setdefault(os.path.basename(g)[:-4], set()).add(os.path.dirname(g))
+    if len(labels) != 1 or len(next(iter(labels.values()))) != 8:
+        raise SystemExit(f"bulk LRAA {ver} GTFs: need one label in all 8 CellLines dirs, found {({k: len(v) for k, v in labels.items()})}")
+    return next(iter(labels))
+TOOL = bulk_tool_label(LRAA_VER)
+# Benchmark families left out of the tool-comparison pool (make_pool_gtf.py); every de novo tool is pooled.
+POOL_EXCLUDE = []
 # S and L share a 3' end when their last exons end within this many nt (user, 2026-11-11). Without it most strict ISM
 # pairs in the single-cell sets are S models that run past L's 3' end, which LRAA never treats as contained.
 END3_TOL = 50

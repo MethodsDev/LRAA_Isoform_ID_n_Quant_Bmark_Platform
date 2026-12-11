@@ -4,14 +4,14 @@ output: github_document
 ---
 
 A read whose 5' end is a capped RNA end carries one more untemplated G than the library's
-uncapped reads (reverse transcriptase adds a C opposite the cap; `../cap_signature_other_datasets/`).
-LRAA v0.46.0 used that signature to prune TSSs that look like 5' truncation products, but
-decided *per splice graph* whether a library showed the signature at all. In the genome-wide
-FTD run that decision failed locally: one deep uncapped truncation pile-up (VIM) switched the
-rules off for a whole chunk strand, and small cell clusters had too few reads to decide.
+uncapped reads (reverse transcriptase adds a C opposite the cap).
+LRAA uses that signature to prune TSSs that look like 5' truncation products, and it decides
+once per **library**, before any chunking, whether the library shows the signature at all, from
+the distribution of capped fractions over all TSS peaks. A decision *per splice graph* would fail
+locally: in the genome-wide FTD run one deep uncapped truncation pile-up (VIM) can switch the
+rules off for a whole chunk strand, and small cell clusters have too few reads to decide.
 
-The fix being built for LRAA v0.47.0 decides once per **library**, before any chunking, from
-the distribution of capped fractions over all TSS peaks. This report shows that distribution
+This report shows that distribution
 for fourteen libraries, the decision the pre-pass makes from it, and how the FTD sites we know to
 be false look on it.
 
@@ -103,8 +103,7 @@ libraries), two in only `r pct(sh("SIRV", 2))`-`r pct(sh("SIRV_UHRR", 2))`; at t
 reads carry zero or one G and almost never two. In BT474's own capped-mode peaks most reads
 carry two. So in this chemistry an uncapped end shows at most one G and the cap adds the second:
 the baseline of 1 is the library's background, not an artefact of capped reads in the pool. The
-likely source of that background G is an extra G in the bulk Kinnex PCR adapters (B. Haas,
-2026-10-29). The spike-ins carry it too, and the uncapped 5' ends show it on about half their
+likely source of that background G is an extra G in the bulk Kinnex PCR adapters. The spike-ins carry it too, and the uncapped 5' ends show it on about half their
 reads, so it may not survive adapter trimming on every read. The calibration does not depend on
 the cause: it measures the baseline from each library's own reads.
 
@@ -144,7 +143,7 @@ bulk PacBio, 3 to 4 for ONT. Runs two or more above the baseline stay rare in bo
 signature is one G, not a general lengthening. In the libraries without the signature nearly
 all reads sit at the baseline; their few capped-looking peaks are the sparse tail the share
 floor rejects. This is the same one-G-over-baseline pattern measured at annotated
-TSSs against transcript bodies in `../cap_signature_other_datasets/`.
+TSSs against transcript bodies in the bulk benchmark datasets.
 
 The same data as enrichment: for each G run, the share of capped-mode reads with that run over
 the share of uncapped-mode reads with it (log2; 0 = the two modes alike). Libraries whose
@@ -216,7 +215,7 @@ For each primary alignment (mapping quality at least LRAA's `min_mapping_quality
 1. Its **transcribed strand** sets which end is 5': the left end on +, the right end on -.
 2. Its **5' soft clip** is read in the genomic frame (on - the 5' G run appears as C's at the
    head of the right clip). The **G run** is the run of G's touching the alignment.
-3. The read's **5' end is trusted** -- taken as the first base of the molecule it came from --
+3. The read's **5' end is trusted** (taken as the first base of the molecule it came from)
    only if the clip is accounted for, the rule `Pretty_alignment` applies before assembly: the
    clip is nothing but 1-3 G's, or the G run next to the alignment is at least 3 (ONT: adapter +
    primer + G run). Anything else (a clip with unexplained bases) means the true 5' end is not
@@ -233,7 +232,7 @@ because their reads arrive in different shapes. LRAA applies the same rules to e
 and does not know the platform.
 
 - **Can the start be trusted?** (step 3) A clip of unexplained bases means the read may be
-  misaligned or truncated, so its start is not a transcript 5' end. The clip must be accounted
+  misaligned or truncated, so its start is not a transcript 5' end, and the clip must be accounted
   for. Kinnex and Iso-Seq reads arrive with the template-switch oligo already trimmed, so at
   most the untemplated G's remain: the clip must be nothing but 1-3 G's. ONT PCS109 reads still
   carry adapter + the strand-switching primer, whose 3' end is **GGG** (it anneals to the C's
@@ -388,8 +387,8 @@ The calibration only says whether the signature exists and what the baseline is.
 remove sites are unchanged, and use it per site (a site's informative reads within 50 nt):
 
 - **Pooled / basic runs** (`prune_uncapped_alt_TSS`): a TSS downstream of a capped TSS, on any
-  splice-graph path, is pruned when it has at least 5 informative reads and under 10% capped.
-  A gene's upstream-most TSS is never judged.
+  splice-graph path, is pruned when it has at least 5 informative reads and under 10% capped,
+  but a gene's upstream-most TSS is never judged.
 - **Cluster runs** (`require_cap_for_new_TSS`, set by the single-cell workflow): a TSS not within
   50 nt of a guide 5' end needs at least 5 informative reads, at least 2 capped, and at least 10%
   capped.
@@ -397,8 +396,8 @@ remove sites are unchanged, and use it per site (a site's informative reads with
 ### Where it runs
 
 - **LRAA**: at the start of a discovery run with `TSS_cap_signature` "auto" (in chunked mode
-  after the library read count); the answer reaches every chunk worker with the forwarded config.
-  Quant-only runs skip it.
+  after the library read count); the answer reaches every chunk worker with the forwarded config,
+  and quant-only runs skip it.
 - **Standalone**: `util/calibrate_TSS_cap_signature.py --bam --genome --output_prefix`, or
   `--scan_table` to re-decide from a saved scan; it writes a `.config.json` for LRAA's
   `--config_update`, with `TSS_cap_prepass` false so no later run re-calibrates on its own reads.
@@ -496,10 +495,10 @@ keeps.
 
 ## 3. Sites known to be false sit with the transcript body
 
-The FTD event pairs (`ext/`, the v0.45.0 high-confidence TSS switches where a neuron cluster
-favours the downstream site, before any cap rule): the downstream sites are 5' truncation
-products by every other measure (no CAGE support, neuron nuclei's short reads; see
-`../../../../LRAA_paper-FTD_study/__Site_Usage_Analysis`). Their capped fractions, from the same
+The FTD event pairs (`ext/`, the high-confidence TSS switches called by LRAA v0.45.0, a release
+without a cap rule, where a neuron cluster favours the downstream site): the downstream sites are
+5' truncation products by every other measure (no CAGE support, neuron nuclei's short reads; see
+the FTD study's site-usage report). Their capped fractions, from the same
 read rules:
 
 ```{r event_sites, fig.height = 4.5}
@@ -527,14 +526,14 @@ ggplot(ev, aes(frac, fill = role)) + geom_histogram(binwidth = 0.02, boundary = 
 
 The false downstream sites have the transcript body's cap rate and sit in the library's
 uncapped mode; their real upstream partners sit in the capped mode. The `r Dn$ge10` downstream
-sites at >= 10% are candidates for genuine alternative promoters, which the cap rule keeps.
+sites at >= 10% are candidates for real alternative promoters, which the cap rule keeps.
 The body rates come from the 5' completeness tables (`../`; reads starting > 100 nt inside
 single-TSS genes): FTD `r pct(body$G_share[body$dataset == "FTD" & body$five_class == "body"], 2)`,
 PBMC `r pct(body$G_share[body$dataset == "PBMC" & body$five_class == "body"], 2)`.
 
 ## 4. Why the decision does not use a non-peak background
 
-v0.46.x compared peaks against read starts away from every peak. That "background" is not
+An alternative would compare peaks against read starts away from every peak. That "background" is not
 uncapped: it holds real capped starts that were not called peaks.
 
 ```{r strata}
@@ -566,12 +565,11 @@ fl %>% filter(label %in% libs$label[libs$lib %in% c(human, "MORF_PB")]) %>%
 ```
 
 The between-mode band stays thin at every floor; a lower floor adds binomial noise to both modes,
-a higher one drops the lowly expressed genes. LRAA uses `r MIN`.
+a higher one drops the lowly expressed genes; LRAA uses `r MIN`.
 
-## Possible extension: a fitted mixture model (not pursued now)
+## Possible extension: a fitted mixture model (not pursued)
 
-Recorded 2026-10-29 for later; the threshold rule above is kept for its simplicity. The
-per-peak counts (informative reads *n*, capped reads *k*) could be fitted with a
+The threshold rule above is kept for its simplicity, but the per-peak counts (informative reads *n*, capped reads *k*) could be fitted with a
 two-component **beta-binomial mixture** (EM): the binomial part weighs each peak by its depth,
 the beta part allows real spread within a mode. It would give
 
@@ -584,18 +582,17 @@ the beta part allows real spread within a mode. It would give
   be pruned on weak evidence, and the cut would adapt per library (the ONT uncapped mode
   reaches past 10%).
 
-First step if taken up: fit the mixture to these fourteen libraries' peak tables and compare its
-decisions with the table in section 1. Also recorded in LRAA `docs/TSS_cap_calibration.md`.
+The extension is also described in LRAA's `docs/TSS_cap_calibration.md`.
 
 ## Caveats
 
 - **Mixed bams.** A bam merging libraries of different chemistries has more than one baseline
-  (sc Kinnex 0, PacBio bulk 1, ONT 3); one library-wide answer would be wrong for part of it.
-  None of our datasets is mixed.
+  (sc Kinnex 0, PacBio bulk 1, ONT 3); one library-wide answer would be wrong for part of it,
+  but none of our datasets is mixed.
 - **The genomic-G blind spot** is unchanged: a site whose genomic base just upstream is G has no
   informative reads and is never judged per site.
 - **ONT** keeps more uncapped sites, because its uncapped mode reaches past the 10% per-site
   threshold. A per-library threshold at the valley would fix that; it is reported here
   (`valley`) but not used.
 
-Generated `r Sys.Date()` with LRAA's pre-pass module from the branch that becomes v0.47.0.
+Generated `r Sys.Date()` with LRAA's pre-pass module (`pylib/TSS_cap_calibration.py`).

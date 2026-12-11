@@ -13,10 +13,10 @@ notebooks that generated the SIRV, MORF and cell-line data (`data_generation/`),
 studies as submodules (`LRAA_paper-PBMCs_study/`, `LRAA_paper-FTD_study/`). All LRAA results are from release
 **v0.53.0** (tag `LRAA_v0.53.0`); in the benchmarks LRAA is the registry entry `LRAA-v0.53.0`.
 
-External inputs and intermediate benchmark outputs are intentionally not tracked here.
+External inputs and intermediate benchmark outputs are not tracked here.
 Reference inputs and deposited comparator predictions are published in
 [Zenodo record 20719930](https://zenodo.org/records/20719930) and can be
-installed directly with:
+installed with:
 
 ```console
 make install-inputs
@@ -25,8 +25,8 @@ make install-inputs
 The installers download and verify the reference and prediction archives,
 unpack them under `.benchmark_inputs/`, and create the required symlinks.
 Downloads are cached and partial downloads resume on the next run. Existing
-non-matching files in `raw_prog_results/` are never replaced unless `--force`
-is explicitly passed to `scripts/install_predictions.py`.
+non-matching files in `raw_prog_results/` are replaced only when `--force`
+is passed to `scripts/install_predictions.py`.
 
 To install only one dataset (useful because several archives are large), run:
 

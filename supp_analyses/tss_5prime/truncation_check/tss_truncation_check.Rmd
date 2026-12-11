@@ -17,8 +17,8 @@ past where reads start (RPL28's main model starts ~590 nt upstream), each read's
 also measured from the gene's **observed TSS**, the most common read-start position (10 nt
 bins) within the main transcript's first exon, over all cells of the dataset (anchored to the
 first exon because in some genes truncated reads pile up near the 3' end and outnumber the
-reads that start at the TSS), and its end from the most common read end. PBMC
-(whole cells) is the contrast.
+reads that start at the TSS), and its end from the most common read end. The PBMC dataset
+(whole cells) is shown as the contrast.
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, fig.width = 10, dpi = 120)

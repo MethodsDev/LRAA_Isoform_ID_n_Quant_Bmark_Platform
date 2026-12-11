@@ -25,8 +25,7 @@ and linked into the benchmark tree with:
 make install-inputs
 ```
 
-The complete downloaded and unpacked cache currently occupies approximately
-53 GB. Allow at least 75 GB of free space for the cache, processed benchmark
+The complete downloaded and unpacked cache occupies about 53 GB. Allow at least 75 GB of free space for the cache, processed benchmark
 outputs, notebooks, and aggregate tables. The cache can be reused by later
 runs and is excluded from Git.
 
@@ -36,8 +35,8 @@ on the next run. Use `--dry-run` to preview link changes after installation.
 Proxy Oarfish quantification files are also linked into the matching sample
 `raw_prog_results/` directories unless `--skip-raw-proxy-quants` is used.
 
-The `link` subcommand and `--inventory-dir` can still be used with an existing
-local inventory without contacting Zenodo.
+The `link` subcommand and `--inventory-dir` work with an existing local
+inventory, without contacting Zenodo.
 
 Use `make install-references` or `make install-predictions` to install only one
 input class. Prediction archives can be selected by regime with

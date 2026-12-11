@@ -7,7 +7,12 @@ s = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))
 pool = os.path.join(here, "..", "out", "pool"); os.makedirs(pool, exist_ok=True)
 man = [r for r in csv.DictReader(open(os.path.join(REPO, "__Benchmark_extras/isoform_end_accuracy/out/manifest.tsv")), delimiter="\t")
-       if r["regime"] == "denovo" and r["sample"] == f"CL_{s}_E0_human"]
+       if r["regime"] == "denovo" and r["sample"] == f"CL_{s}_E0_human" and r["family"] not in POOL_EXCLUDE]   # POOL_EXCLUDE: common.py
+# the benchmark manifest must name this study's LRAA version, and each pooled family once
+lraa = [m["tool"] for m in man if m["family"] == "LRAA"]
+assert lraa == [TOOL], f"isoform_end_accuracy manifest has LRAA {lraa}, this study uses {TOOL}: rebuild that manifest first"
+fams = [m["family"] for m in man]
+assert len(fams) == len(set(fams)), f"a tool family is listed twice in the manifest: {sorted(fams)}"
 idx = {}
 with gzip.open(os.path.join(pool, f"{s}.pool.gtf.gz"), "wt") as o:
     def put(src, tid, r):

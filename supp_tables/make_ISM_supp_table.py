@@ -2,13 +2,14 @@
 """
 Supplementary Table 2: internal TSSs of strict ISM isoforms that imply an N-terminally truncated protein.
 
-Reads __Benchmark_extras/ISM_internal_TSS/out/candidates.full.tsv.gz (LRAA v0.51.0), keeps the qualifying rows
+Reads __Benchmark_extras/ISM_internal_TSS/out/candidates.full.tsv.gz (LRAA version from out/LRAA_VERSION.txt), keeps the qualifying rows
 (pile-up + cap + CAGE or refTSS, not a canonical TSS, >= 5 reads over the L intron S drops, annotated start lost), one
 row per dataset x site with its primary L. Isoforms are named by splice hash, never by LRAA model ID.
 
 Writes SuppTable2_ISM_internal_TSS.xlsx and .tsv. Run from this directory:  python3 make_ISM_supp_table.py
 """
 import pandas as pd
+VER = dict(l.rstrip("\n").split("\t") for l in open("../supp_analyses/ism_internal_tss/out/LRAA_VERSION.txt"))["LRAA_VER"]
 d = pd.read_csv("../supp_analyses/ism_internal_tss/out/candidates.full.tsv.gz", sep="\t", low_memory=False)
 q = d[d.core & d.protein_qualifying & ~d.s_at_canonical_tss & (d.l_up_junc_reads >= 5) & (d["class"] == "strict_ISM")]
 q = q.sort_values(["primary_L", "n_site"], ascending=False).drop_duplicates(["dataset", "chrom", "strand", "peak"])
@@ -21,7 +22,7 @@ t = q[list(cols)].rename(columns=cols).sort_values(["gene", "library"])
 t["libraries_with_core_site"] = t.libraries_with_core_site.str.replace("ALS", "FTD")
 t.to_csv("SuppTable2_ISM_internal_TSS.tsv", sep="\t", index=False)
 README = [
-    ("Supplementary Table 2", "Internal TSSs of strict ISM isoforms that imply an N-terminally truncated protein (LRAA v0.51.0; Methods)"),
+    ("Supplementary Table 2", "Internal TSSs of strict ISM isoforms that imply an N-terminally truncated protein (LRAA " + VER + "; Methods)"),
     ("Rows", "one per library and site; a site is kept when it has a capped read pile-up at a CAGE or refTSS peak, is not "
              "the gene's canonical TSS, has >= 5 reads over the L intron that S lacks, and loses L's annotated start"),
     ("gene", "gene symbol"),

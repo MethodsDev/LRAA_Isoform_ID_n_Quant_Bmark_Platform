@@ -21,7 +21,8 @@ common read-start position (10 nt bins) within the main transcript’s
 first exon, over all cells of the dataset (anchored to the first exon
 because in some genes truncated reads pile up near the 3’ end and
 outnumber the reads that start at the TSS), and its end from the most
-common read end. PBMC (whole cells) is the contrast.
+common read end. The PBMC dataset (whole cells) is shown as the
+contrast.
 
 ## 1. Read lengths, genome-wide sample, by cluster
 

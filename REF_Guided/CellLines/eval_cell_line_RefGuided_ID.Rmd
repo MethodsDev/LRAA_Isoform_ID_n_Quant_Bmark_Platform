@@ -13,7 +13,7 @@ Reference-guided isoform identification accuracy on the PacBio cell lines
 | **Novel** | `refguided_accuracy_summary.tsv` | the held-out subset only. This is the primary result for reference-guided isoform discovery. |
 
 The two source tables reuse the same `Metric` names for different quantities, so
-the mapping below is deliberate rather than incidental:
+the mapping below is deliberate:
 
 | `Metric` column | in the expressed table | in the novel table |
 |---|---|---|
@@ -263,7 +263,7 @@ for (lvl in names(latest_stacked_tile_plots)) {
 
 # Expressed versus novel, side by side
 
-Same tools, same samples, the two universes side by side. The expressed universe
+This compares the two universes side by side, for the same tools and samples. The expressed universe
 is dominated by held-out chains, so the two levels track each other closely; where
 they diverge, a tool is being rewarded or penalised for how it handles the
 *provided* models it was given rather than for discovery.

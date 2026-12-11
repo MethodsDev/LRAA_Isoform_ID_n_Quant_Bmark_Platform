@@ -16,7 +16,7 @@ import pickle
 import numpy as np, pandas as pd
 from common import *
 here = os.path.dirname(os.path.abspath(__file__)); pool = os.path.join(here, "..", "out", "pool")
-TOOLS = ["LRAA", "IsoQuant", "StringTie", "Bambu", "ESPRESSO", "IsoSeq", "Mandalorion"]
+TOOLS = ["LRAA", "IsoQuant", "StringTie", "Bambu", "ESPRESSO", "IsoSeq", "Mandalorion", "FLAIR"]
 gc = pickle.load(open(os.path.join(here, "..", "out", "gencode47.pkl"), "rb"))
 gends = {}   # GENCODE chain -> 3' ends
 for r in gc.values():

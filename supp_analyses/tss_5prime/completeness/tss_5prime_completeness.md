@@ -1,11 +1,11 @@
 Read 5’ completeness and the cap (untemplated-G) signature: PBMC vs ALS
 ================
 
-Measurement only, to review before any change to LRAA’s TSS calling. In
-ALS cortex nuclei, most high-confidence TSS switches have a neuron
-cluster favouring a downstream TSS, and the reads of housekeeping genes
-rarely reach the TSS (`ALS_LRAA_eval/__TSS_Truncation_Check`). This
-report asks:
+This report is measurement only, to review before any change to LRAA’s
+TSS calling. In ALS cortex nuclei, most high-confidence TSS switches
+have a neuron cluster favouring a downstream TSS, and the reads of
+housekeeping genes rarely reach the TSS
+(`ALS_LRAA_eval/__TSS_Truncation_Check`). This report asks:
 
 - **A.** How 5’ completeness falls with distance from the 3’ end,
   globally and per cluster.
@@ -16,11 +16,11 @@ report asks:
 - **D.** What a completeness-aware degradation threshold would do to the
   high-confidence TSS events of each dataset.
 
-Tables: `util/sc/tss_5prime_completeness.py` (LRAA), via the `Makefile`
-here. Reads are taken with LRAA’s read filters and transcribed-strand
-rule. Each read’s 5’ clip, and whether LRAA strips it as untemplated
-G’s, come from LRAA’s `Pretty_alignment`. The exact rules are in the
-script’s header and in `README.md`.
+The tables are built by LRAA’s `util/sc/tss_5prime_completeness.py`, via
+the `Makefile` here. Reads are taken with LRAA’s read filters and
+transcribed-strand rule. Each read’s 5’ clip, and whether LRAA strips it
+as untemplated G’s, come from LRAA’s `Pretty_alignment`. The exact rules
+are in the script’s header and in `README.md`.
 
 | dataset | status                         | cage   |    N |
 |:--------|:-------------------------------|:-------|-----:|
@@ -126,7 +126,8 @@ more often than its length and cluster predict) with gene features
 ## C. The untemplated-G (cap) signature
 
 What the reads carry at their 5’ ends (transcript orientation), on a
-sample of chr12 reads:
+sample of chr12 reads (hand-written counts from the aligned reads, which
+do not change with the LRAA version):
 
 - **PBMC:** 66% have no clip and 25% a 1-base clip. Among clipped reads
   the proximal base is mostly a single G (about 42k of 66k); the next

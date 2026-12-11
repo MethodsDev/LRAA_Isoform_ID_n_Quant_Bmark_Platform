@@ -1,13 +1,12 @@
 # Benchmarking framework
 
 This document describes how the long-read RNA-seq benchmarking system in this
-repo is organized after the registry-driven refactor, and walks through how to
-add a new tool, a new version of an existing tool, or a new dataset.
+repo is organized, and how to add a tool, a new version of a tool, or a dataset.
 
 ## Three benchmarking regimes
 
-The benchmarking is split into three regimes, each living in its own top-level
-directory and using the same machinery:
+The benchmarks are split into three regimes, each with its own top-level
+directory, and all three use the same machinery:
 
 | Regime | Top-level dir | What it measures | `--analysisType` |
 |---|---|---|---|
@@ -15,10 +14,10 @@ directory and using the same machinery:
 | De novo ID | `DENOVO_ID/` | Isoform discovery accuracy: tools build transcripts without an annotation | `ref_free` |
 | Ref-guided ID | `REF_Guided/` | Both quantification + novel discovery, with the annotation as a starting point | `ref_guided` |
 
-The same set of comparator tools (Bambu, ESPRESSO, FLAIR, FLAMES, IsoQuant,
-IsoSeq, Isosceles, LRAA, Mandalorion, Oarfish, StringTie, TALON) shows up across
-the regimes, plus LRAA, with the subset that's relevant to each mode (e.g.
-Oarfish is a quantifier-only tool so it doesn't appear in DENOVO_ID).
+The same tools (Bambu, ESPRESSO, FLAIR, FLAMES, IsoQuant, IsoSeq, Isosceles,
+LRAA, Mandalorion, Oarfish, StringTie, TALON) are used across the regimes, and
+each regime takes the subset that applies to it (for example, Oarfish only
+quantifies, so it is not in DENOVO_ID).
 
 ## Architecture
 
@@ -56,9 +55,9 @@ Oarfish is a quantifier-only tool so it doesn't appear in DENOVO_ID).
                               +------------------+              from aggregated TSVs
 ```
 
-A single declarative YAML registry per regime drives parsing, plotting, and
-truth-set composition. Templates and runner code are tool-agnostic. Adding a
-new tool or version means editing one YAML file.
+Each regime has one YAML registry, which drives parsing, plotting, and
+truth-set composition. The templates and runner code are the same for every
+tool, so adding a tool or a version means editing one YAML file.
 
 ### What lives where
 
@@ -98,9 +97,9 @@ LRAA_Isoform_ID_n_Quant_Bmark_Platform/
       +--- misc/aggregate_result_tables.py        <-- merges per-sample TSVs into one per dataset
 ```
 
-The `benchmarking/` directory is regime-agnostic. The regime directories hold
-their specific configs: registries, run scripts, Makefiles, deposited tool
-outputs, and generated results.
+The `benchmarking/` directory is shared by all regimes. Each regime directory
+holds its own registry, run scripts, Makefiles, deposited tool outputs, and
+generated results.
 
 ## Tool registry schema
 
@@ -139,25 +138,24 @@ tools:
 
 These two flags are independent and both default to `true`:
 
-- `display` -- show this entry in plots and per-sample/aggregated TSVs.
-- `venn` -- include this entry when seeding the consensus truth-set under
+- `display`: show this entry in plots and per-sample/aggregated TSVs.
+- `venn`: include this entry when seeding the consensus truth-set under
   `--Venn_mode` (used in DENOVO_ID and REF_Guided when no synthetic ground
   truth exists).
 
-The convention now: when a tool family has multiple versions, only the newest
+By convention, when a tool family has multiple versions, only the newest
 version gets `venn: true`; older versions are `venn: false` but stay
-`display: true`. This avoids newer versions getting artificially rewarded for
-agreeing with their own predecessors. All entries are still scored against the
-truth set.
+`display: true`. Otherwise a newer version would be rewarded for agreeing with
+its own predecessors. All entries are still scored against the truth set.
 
 ### gtf_source
 
 - `gtf_source: ref` (default) means the entry's evaluation is keyed off
-  `REF_gtf`. Correct for tools that quantify against the reference annotation
+  `REF_gtf`. Use it for tools that quantify against the reference annotation
   (LRAA in quant-only mode, IsoQuant, Oarfish, FLAIR, StringTie, ESPRESSO,
   Bambu).
 - `gtf_source: own` means the entry's own GTF is used for intron derivation.
-  Correct for tools that emit private transcript IDs (FLAMES, IsoSeq,
+  Use it for tools that emit private transcript IDs (FLAMES, IsoSeq,
   Mandalorion, Isosceles, TALON) and for everything in DENOVO_ID/REF_Guided.
 
 ### GTF converters
@@ -165,13 +163,13 @@ truth set.
 By default, GTF files matched by `gtf_pattern` are passed through to the
 notebook unchanged. Two converters are available:
 
-- `gtf_converter: flames_gff3` -- runs the FLAMES gff3-to-gtf converter
+- `gtf_converter: flames_gff3`: runs the FLAMES gff3-to-gtf converter
   (`misc/FLAMES_gff3_to_gtf_converter.py`) and
   writes the converted file to `processed_prog_results/<name>.gtf`.
-- `gtf_converter: strip_blanks` -- copies the GTF through with blank lines
-  removed. Required for LRAA's denovo and ref-guided GTFs (which contain
+- `gtf_converter: strip_blanks`: copies the GTF through with blank lines
+  removed. LRAA's denovo and ref-guided GTFs need it, because they contain
   blank lines as transcript-group separators that `gtfparse.read_gtf` trips
-  on).
+  on.
 
 ## Per-sample drivers
 
@@ -201,23 +199,23 @@ The runner (`bmark_nb_runner.py`):
 5. The template emits per-sample metric TSVs and a per-sample notebook.
 
 `bmark.ok` is the success sentinel: the run script writes it only after the
-runner exits cleanly. Missing `bmark.ok` = failed sample.
+runner exits cleanly, so a sample without `bmark.ok` has failed.
 
 ### CLI flags
 
-- `--analysisType {quant_only|quant_only_no_truthset|ref_free|ref_guided}`
-  -- selects the template notebook.
-- `--truth_gtf <path>` -- reference annotation GTF. For simulated
+- `--analysisType {quant_only|quant_only_no_truthset|ref_free|ref_guided}`:
+  selects the template notebook.
+- `--truth_gtf <path>`: reference annotation GTF. For simulated
   DENOVO_ID/REF_Guided runs this is typically an expressed-only GTF, so
   unexpressed annotation isoforms never enter the identification truth set.
-- `--truth_quant <path>` -- ground-truth quant (synthetic data) or proxy
+- `--truth_quant <path>`: ground-truth quant (synthetic data) or proxy
   (Oarfish-byAlignment for human samples without ground truth).
-- `--truth_reduced_gtf <path>` -- (ref_guided only) reduced 1-isoform-per-gene
+- `--truth_reduced_gtf <path>`: (ref_guided only) reduced 1-isoform-per-gene
   GTF used as the starting annotation.
-- `--Venn_mode` -- enable consensus truth-set augmentation (see "Venn mode"
+- `--Venn_mode`: enable consensus truth-set augmentation (see "Venn mode"
   below).
-- `--registry <path>` -- override the registry-discovery walk-up.
-- `--report_set <yaml>` -- override which registry entries are active and
+- `--registry <path>`: override the registry-discovery walk-up.
+- `--report_set <yaml>`: override which registry entries are active and
   their `display`/`venn` settings, without editing the registry.
 
 ### Truth-set and FN semantics for isoform ID
@@ -227,7 +225,7 @@ joining `--truth_gtf` and `--truth_quant` on `transcript_id` and then
 collapsing transcripts to `intronId`s. In code, this is an `inner` merge,
 so only transcripts present in BOTH files enter `i_ref_df`.
 
-This has two practical consequences:
+This has two consequences:
 
 - In simulated datasets, unexpressed annotation isoforms are normally
   excluded upstream by passing an expressed-only `--truth_gtf`
@@ -242,8 +240,7 @@ This has two practical consequences:
 ## Per-dataset orchestration
 
 Each per-dataset directory has a `Makefile` that runs all samples and
-aggregates their outputs. After the refactor, every Makefile shares the same
-shape:
+aggregates their outputs. Every Makefile has the same shape:
 
 ```make
 MAKEFLAGS += -j6   # cap parallelism to avoid OOM on big-genome notebooks
@@ -276,22 +273,22 @@ summarize:
 		<name>.files.list > <dataset>.<metric>.tsv
 ```
 
-Two design points worth knowing:
+Two points about this design:
 
 - `MAKEFLAGS += -j6` caps parallelism. Big-genome notebooks (CellLines,
   SG-NEx) parse GRCh38 and can OOM-kill each other if too many run at once.
   Six is a safe ceiling on a 64 GB host.
 
 - The `-` prefix on the `$(DIRS)` recipe lets one sample fail without
-  blocking the rest. Failure is detected via `bmark.ok` absence in the
-  `report` target -- not via a `failed_targets.txt` file. The `bmark.ok`
-  sentinel is created by the user-script, so missing-sentinel survives
-  even an OOM-kill that takes out the make subshell mid-recipe.
+  blocking the rest. The `report` target detects a failure from the missing
+  `bmark.ok`, not from a `failed_targets.txt` file. The run script creates
+  `bmark.ok`, so a missing sentinel still marks the failure when an OOM-kill
+  takes out the make subshell mid-recipe.
 
 ## How to add a new tool or version
 
-The most common case. Suppose IsoQuant releases v3.14.0 and you want to
-benchmark it.
+Adding a tool or a version is the most common case. As an example, suppose
+IsoQuant releases v3.14.0 and you want to benchmark it.
 
 ### Step 1: Deposit the outputs
 
@@ -311,7 +308,7 @@ python3 deposit_comparator_outputs.py
 ```
 
 If the deposit script sees a file that no registry entry recognizes, it
-prints a loud warning:
+prints a warning:
 
 ```
 WARNING: 1 deposited file(s) matched no entry in the tool registry.
@@ -344,8 +341,8 @@ matches the version-bearing pattern first:
     venn: false
 ```
 
-(Update the older sibling's `venn` flag as part of the same edit so the
-"newest only seeds the consensus" convention holds.)
+Update the older entry's `venn` flag in the same edit, so that only the newest
+version seeds the consensus.
 
 ### Step 3: Verify the registry catches the new files
 
@@ -397,14 +394,15 @@ Each report declares `output: github_document` and is written beside its Rmd
 with the same basename and a `.md` extension.
 
 The Rmds consume long-format aggregated TSVs (with a `Name` cell-value
-column), so new tool entries appear automatically without Rmd edits. One
-gotcha: if you ever switch an Rmd to gather a wide TSV's columns into a
-long format, use `read.csv(..., check.names=FALSE)` -- otherwise hyphens
-in tool names get munged to dots and the gather no longer joins back.
+column), so new tool entries appear without Rmd edits. If you switch an Rmd
+to gather a wide TSV's columns into a long format, use
+`read.csv(..., check.names=FALSE)`; otherwise hyphens in tool names are
+changed to dots and the gather no longer joins back.
 
 ## How to add a new dataset
 
-Less common. To add a new dataset family (e.g. a new sim regime):
+Adding a dataset family (e.g. a new sim regime) is less common, and takes
+these steps:
 
 1. Create `<regime>/<dataset>/` with subdirs per sample.
 2. In each per-sample dir, write a `run_*.sh` invoking `bmark_nb_runner.py`
@@ -421,14 +419,14 @@ Less common. To add a new dataset family (e.g. a new sim regime):
    produces a summary plot/PDF.
 7. If the dataset has no synthetic ground truth (real biological samples),
    you'll likely need a proxy `--truth_quant`. The convention is to use
-   Oarfish-v0.9.4 byAlignment quant -- symlink it from
+   Oarfish-v0.9.4 byAlignment quant, symlinked from
    `QUANT_ONLY/<sample_dir>/raw_prog_results/`. Pass `--Venn_mode`
    to enable consensus truth-set augmentation.
 
 ## How to add a new analysis regime
 
-Rare. The QUANT_ONLY -> DENOVO_ID -> REF_Guided pattern transferred wholesale
-in this refactor; a fourth regime would follow the same recipe:
+A new regime is rarely needed; DENOVO_ID and REF_Guided follow the QUANT_ONLY
+pattern, and a fourth regime would follow the same recipe:
 
 1. Create `<NEW_REGIME>/tool_registry.yaml` with the relevant tool subset.
 2. Author a new `template.<analysisType>.ipynb` in the submodule
@@ -445,7 +443,7 @@ in this refactor; a fourth regime would follow the same recipe:
 
 For datasets without a synthetic ground truth (real biological samples in
 CellLines and SG-NEx for DENOVO_ID and REF_Guided), the per-sample run
-script passes `--Venn_mode`. The template's logic kicks in only when this
+script passes `--Venn_mode`. The template applies these steps only when this
 flag is set:
 
 1. Among entries with `venn: true`, count how many programs predict each
@@ -460,46 +458,44 @@ flag is set:
 4. ALL programs (regardless of `venn`) are scored against this augmented
    truth set.
 
-This means: only the newest version of each tool family contributes to
-defining what "truth" looks like, but every version is still measured
-against it.
+So only the newest version of each tool family helps define the truth set,
+but every version is scored against it.
 
 ## Common gotchas
 
-- **OOM on parallel make**: Each per-dataset Makefile is now capped at
-  `-j6`. If you launch multiple dataset families in parallel from a shell
-  (`(cd a && make) & (cd b && make) &`), the global parallelism is
+- Parallel make can run out of memory: each per-dataset Makefile is capped
+  at `-j6`, so if you launch multiple dataset families in parallel from a
+  shell (`(cd a && make) & (cd b && make) &`), the global parallelism is
   6 x N_families. On a 64 GB host that's fine for ~4 families.
 
-- **`gtfparse` and modern Polars**: `gtfparse` 2.5 requires Polars `<0.21`,
+- `gtfparse` 2.5 requires Polars `<0.21`,
   while shared analysis environments may install a newer Polars for other
   tools. Newer Polars can report `CSV malformed` while interpreting quotes in
   a large GTF attribute column. `BenchmarkingRoutines.processGtf` catches only
   that parser error and retries with CSV quote handling disabled. A fresh
   environment installed from `requirements.txt` remains the preferred setup.
 
-- **Stale Docker images**: WDL workflows pin `:latest`. After updating a
-  tool's runner script, rebuild + push the docker image (each docker dir
-  has `build_docker.sh` and `push_docker.sh`) before invoking the WDL
-  again. Symptoms of a stale image: the WDL fallback fires, an unexpected
-  output file gets picked, downstream metrics look wrong.
+- WDL workflows pin `:latest`, so a Docker image can be stale. After
+  updating a tool's runner script, rebuild and push the docker image (each
+  docker dir has `build_docker.sh` and `push_docker.sh`) before invoking the
+  WDL again. With a stale image the WDL fallback fires, an unexpected output
+  file gets picked, and downstream metrics look wrong.
 
-- **LRAA's blank-line GTF**: LRAA's denovo and ref-guided GTFs include
+- LRAA's denovo and ref-guided GTFs include
   blank lines as transcript-group separators. `gtfparse.read_gtf` trips
   on those, so LRAA's registry entry must use `gtf_converter: strip_blanks`.
 
-- **read.csv hyphen munging in Rmds**: R's `read.csv` defaults to
-  `check.names=TRUE`, which munges hyphens in column headers to dots.
+- In the Rmds, R's `read.csv` defaults to `check.names=TRUE`, which changes
+  hyphens in column headers to dots.
   Long-format TSVs (with `Name` as a cell-value column) are unaffected,
   but wide-format TSVs (one column per tool) need
   `read.csv(..., check.names=FALSE)` plus `rename(methodA = `Unnamed: 0`)`.
 
-- **bmark.ok is the source of truth**: per-sample success is signaled by
-  the file `<sample>/bmark.ok`. Don't `touch` this manually; let the run
-  script write it after `bmark_nb_runner.py` completes successfully.
+- Per-sample success is signaled only by the file `<sample>/bmark.ok`.
+  Don't `touch` it by hand; let the run script write it after
+  `bmark_nb_runner.py` completes successfully.
 
 ## Source
 
-This skeleton was extracted from the LRAA paper analysis repository after the
-registry-driven benchmarking refactor. It intentionally excludes input payloads
-and generated outputs.
+This skeleton was extracted from the LRAA paper analysis repository. It
+leaves out the input data and the generated outputs.

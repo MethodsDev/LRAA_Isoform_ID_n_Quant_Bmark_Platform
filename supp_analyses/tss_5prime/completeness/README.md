@@ -1,11 +1,10 @@
 # Read 5' completeness and the cap signature (PBMC vs ALS)
 
-This is a measurement-only study, to review before any change to how LRAA calls TSS sites
-or prunes them as degradation products. Nothing here changes LRAA or the site-usage
-results.
+This study only measures: it does not change how LRAA calls TSS sites or prunes them as
+degradation products, and it leaves the site-usage results as they are.
 
 - `make` builds the tables for each dataset, one dataset at a time, with `CPU` (12)
-  workers. It takes about 4 minutes per dataset.
+  workers, and takes about 4 minutes per dataset.
 - `make report` also knits `tss_5prime_completeness.Rmd`.
 
 The measurements come from LRAA's `util/sc/tss_5prime_completeness.py`. It uses LRAA's
@@ -19,7 +18,7 @@ each read's 5' clip, and whether LRAA strips it as untemplated G's, from `Pretty
 - the site-usage site table (`<prefix>.sites.tsv`);
 - the high-confidence site-level TSS events with their CAGE comparison
   (`<prefix>.TSS_events_vs_CAGE.events.tsv`);
-- GENCODE v47 annotation (`human.refdata-gex-GRCh38-GENCODE47.gtf`, as for the LRAA runs; v22 before 2026-12-07) and the CTAT GRCh38 genome;
+- GENCODE v47 annotation (`human.refdata-gex-GRCh38-GENCODE47.gtf`, as for the LRAA runs) and the CTAT GRCh38 genome;
 - the PBMC rDNA mask (same genome for both datasets);
 - FANTOM5 CAGE peaks, from PBMC `__Site_Usage_Analysis/ext/`.
 
@@ -96,34 +95,10 @@ are exempt.
 ## Outputs
 
 `<dataset>.` prefixed tables: `genes.tsv`, `extent.tsv.gz`, `capsig.tsv.gz`,
-`event_pairs.tsv` and `event_sites.tsv.gz`. They are described in the script's header.
-
-## Tandem TSS pairs (`make tandem`, `make tandem_report`)
-
-Features that might tell a real downstream TSS from a truncation product where the two are
-structurally identical: two TSSs of one splice pattern, the downstream one (D) inside the
-upstream one's (U) first exon. No cap / untemplated-G feature. Code: LRAA
-`util/sc/tandem_tss_features.py` (header documents every feature); report
-`tandem_tss_features.Rmd`; completeness curves via `k_curves.R`.
-
-- Likely real: tandem pairs of the dataset's LRAA models with distinct FANTOM5 CAGE peaks at
-  both sites. False: read-start peaks in first exons of single-TSS genes that pass LRAA's own
-  TSS peak calling (aggregation + peakiness). MCF7 (SG-NEx ONT, LRAA v0.40.0 de novo) adds
-  PBMC's CAGE-supported pairs measured in its reads, and PBMC + ALS single-TSS genes with a
-  single CAGE promoter (`pool_single_tss_genes.py`).
-- Both sets were chosen by LRAA's own D/U degradation rule, so D/U separates them by
-  construction; the report compares features at matched D/U.
-- ViennaRNA (`pip install --user ViennaRNA`) gives the folding energies; refTSS v4.1 is
-  downloaded into `ext/`.
+`event_pairs.tsv` and `event_sites.tsv.gz`, which are described in the script's header.
 
 ## Sub-studies
 
-- `cap_signature_other_datasets/`: the cap signature in the bulk benchmark datasets (PacBio,
-  ONT, SIRVs, MORFs) as one G over a per-library baseline (2026-10-27).
-  - `cap_signature_other_datasets/morf_untrimmed/`: MORF transcripts ARE capped (G>=2 84.7-89.9%
-    at the vector TSSs vs 6.0% at internal starts) and the vector's EF-1alpha 5' UTR intron is
-    spliced in 95.9% of decisive reads, while the cloned ORF is intronless; measured on the
-    untrimmed MORF reads, which the benchmark BAMs lack (2026-11-11).
 - `cap_calibration/`: per-peak capped fractions are bimodal in every library with the
   signature, and one mode at 0 without it; the basis of LRAA's library-level cap calibration
-  (pre-pass, v0.47.0), with the FTD false TSS sites placed on it (2026-10-29).
+  (pre-pass), with the FTD false TSS sites placed on it.

@@ -34,7 +34,7 @@ IN = "out"
 DS = c("PBMC", "ALS", "BT474", "K562", "HG002", "UHRR")
 DS_LABEL = c(PBMC = "PBMC", ALS = "FTD", BT474 = "BT474", K562 = "K562", HG002 = "HG002", UHRR = "UHRR")
 GENES = c("COMT", "CORO1B")   # + the pinned example (id "pin", CFD) and the FTD example (id "ftd")
-TOOLS = c("LRAA", "IsoQuant", "StringTie", "Bambu", "ESPRESSO", "IsoSeq", "Mandalorion")
+TOOLS = c("LRAA", "IsoQuant", "StringTie", "Bambu", "ESPRESSO", "IsoSeq", "Mandalorion", "FLAIR")
 WIDTH_IN = 6.5
 HEIGHT_IN = 8.6
 ds_f = function(x) factor(DS_LABEL[as.character(x)], DS_LABEL)
